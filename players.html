@@ -1,0 +1,933 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08783e">
+    <title>Players | PHARMBALL Football League</title>
+
+    <style>
+        :root {
+            --green: #08783e;
+            --dark-green: #07552e;
+            --green-light: #e9f7ee;
+            --green-soft: #f3faf5;
+            --white: #ffffff;
+            --background: #f5f8f5;
+            --text: #17251c;
+            --muted: #78857c;
+            --border: #e5ece6;
+            --shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            padding-bottom: 75px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .top-header {
+            background: white;
+            padding: 15px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--green);
+            color: white;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            letter-spacing: 0.5px;
+            color: var(--dark-green);
+        }
+
+        .brand h2 span {
+            color: var(--green);
+        }
+
+        .brand small {
+            display: block;
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .menu-button {
+            display: none;
+            background: var(--green-light);
+            border: none;
+            color: var(--green);
+            font-size: 23px;
+            padding: 7px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .main-nav {
+            background: white;
+            padding: 0 6%;
+            display: flex;
+            gap: 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .main-nav a {
+            padding: 15px 0;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--green);
+            border-bottom: 3px solid var(--green);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 25px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 29px;
+            color: var(--dark-green);
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .season-label {
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 11px;
+            font-weight: bold;
+            padding: 9px 13px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-icon {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 18px;
+            margin-bottom: 13px;
+        }
+
+        .stat-card h2 {
+            font-size: 26px;
+            color: var(--dark-green);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .directory-section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+            color: var(--dark-green);
+        }
+
+        .player-count {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--muted);
+            padding: 9px 16px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--green);
+            border-color: var(--green);
+            color: white;
+        }
+
+        .search-box {
+            margin-bottom: 22px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: var(--green-soft);
+        }
+
+        .search-box input:focus {
+            border-color: var(--green);
+            background: white;
+        }
+
+        .team-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0 13px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .team-heading h3 {
+            color: var(--dark-green);
+            font-size: 16px;
+        }
+
+        .team-heading span {
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 11px;
+            font-weight: bold;
+            padding: 5px 9px;
+            border-radius: 15px;
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+        }
+
+        .player-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+            background: white;
+        }
+
+        .player-card:hover {
+            border-color: var(--green);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .player-avatar {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .player-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .player-info h4 {
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .player-info p {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .player-link {
+            color: var(--green);
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: var(--muted);
+            display: none;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            color: var(--dark-green);
+            margin-bottom: 7px;
+        }
+
+        .message-state {
+            display: none;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .loading-state {
+            display: block;
+            background: var(--green-light);
+            color: var(--dark-green);
+        }
+
+        .error-state {
+            display: block;
+            background: #fff0f0;
+            color: #a32222;
+        }
+
+        .footer {
+            background: #073d23;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            margin-top: 35px;
+        }
+
+        .footer h3 {
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .footer p {
+            color: #c5d9cc;
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .footer small {
+            color: #a9c1b1;
+            font-size: 11px;
+        }
+
+        .bottom-nav {
+            display: none;
+        }
+
+        @media (max-width: 750px) {
+            .top-header {
+                padding: 12px 5%;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .main-nav {
+                display: none;
+                flex-direction: column;
+                gap: 0;
+                padding: 5px 5%;
+            }
+
+            .main-nav.show {
+                display: flex;
+            }
+
+            .main-nav a {
+                padding: 13px 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .main-nav a.active {
+                border-bottom: 1px solid var(--border);
+                color: var(--green);
+            }
+
+            .container {
+                padding: 23px 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 11px;
+            }
+
+            .players-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .directory-section {
+                padding: 16px;
+            }
+
+            .bottom-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: white;
+                border-top: 1px solid var(--border);
+                justify-content: space-around;
+                padding: 9px 3px;
+                z-index: 100;
+            }
+
+            .bottom-nav a {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+                font-size: 10px;
+                color: var(--muted);
+            }
+
+            .bottom-nav a span {
+                font-size: 19px;
+            }
+
+            .bottom-nav a.active {
+                color: var(--green);
+                font-weight: bold;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+            }
+
+            .season-label {
+                font-size: 9px;
+                padding: 7px 9px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .players-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .player-card {
+                padding: 13px;
+            }
+
+            .filters {
+                gap: 7px;
+            }
+
+            .filter-btn {
+                padding: 8px 11px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .brand h2 {
+                font-size: 18px;
+            }
+
+            .page-heading h1 {
+                font-size: 21px;
+            }
+
+            .season-label {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="top-header">
+    <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+            <h2>PHARM<span>BALL</span></h2>
+            <small>FOOTBALL LEAGUE</small>
+        </div>
+    </div>
+
+    <button class="menu-button" id="menuButton"
+        aria-label="Toggle navigation">☰</button>
+</header>
+
+<nav class="main-nav" id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="matches.html">Matches</a>
+    <a href="standings.html">Standings</a>
+    <a href="teams.html">Teams</a>
+    <a href="players.html" class="active">Players</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="news.html">News</a>
+</nav>
+
+<main class="container">
+
+    <div class="page-heading">
+        <div>
+            <h1>Player Directory</h1>
+            <p>Meet the players representing PHARMBALL teams.</p>
+        </div>
+        <span class="season-label">2026/2027 SEASON</span>
+    </div>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">♟</div>
+            <h2 id="totalPlayers">—</h2>
+            <p>Registered Players</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">A</div>
+            <h2 id="teamACount">—</h2>
+            <p>Team A Players</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">B</div>
+            <h2 id="teamBCount">—</h2>
+            <p>Team B Players</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">C</div>
+            <h2 id="teamCCount">—</h2>
+            <p>Team C Players</p>
+        </div>
+
+    </section>
+
+    <section class="directory-section">
+
+        <div class="section-heading">
+            <h2>All Players</h2>
+            <span class="player-count" id="playerCount">Loading...</span>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-team="all">
+                All Players
+            </button>
+
+            <button class="filter-btn" data-team="team-a">Team A</button>
+            <button class="filter-btn" data-team="team-b">Team B</button>
+            <button class="filter-btn" data-team="team-c">Team C</button>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="search"
+                id="playerSearch"
+                placeholder="Search player by name..."
+                aria-label="Search players">
+        </div>
+
+        <div id="statusMessage" class="message-state loading-state">
+            Connecting to PHARMBALL database...
+        </div>
+
+        <div id="playersContainer"></div>
+
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🔍</div>
+            <h3>No Players Found</h3>
+            <p>Try another name or select a different team.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <h3>PHARMBALL</h3>
+    <p>United by Football. Driven by Passion.</p>
+    <small>© 2026 PHARMBALL Football League. All rights reserved.</small>
+</footer>
+
+<nav class="bottom-nav">
+    <a href="index.html"><span>⌂</span>Home</a>
+    <a href="matches.html"><span>▦</span>Matches</a>
+    <a href="standings.html"><span>🏆</span>Table</a>
+    <a href="teams.html"><span>♟</span>Teams</a>
+    <a href="login.html"><span>⚙</span>Admin</a>
+</nav>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+    // PHARMBALL FIREBASE CONFIGURATION
+    const firebaseConfig = {
+        apiKey: "AIzaSyCO_B5VI3r2hRZEK87BV20hsCHYL3nPVaE",
+        authDomain: "pharmball.firebaseapp.com",
+        projectId: "pharmball",
+        storageBucket: "pharmball.firebasestorage.app",
+        messagingSenderId: "569919975229",
+        appId: "1:569919975229:web:b6f453cbe6512ef9129f54",
+        measurementId: "G-Q68QTWSLSJ"
+    };
+
+    // INITIALIZE FIREBASE
+    if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+    }
+
+    const db = firebase.firestore();
+
+    // PAGE DATA
+    let players = [];
+    let selectedTeam = "all";
+    let searchTerm = "";
+    let unsubscribePlayers = null;
+
+    const teamNames = {
+        "team-a": "Team A",
+        "team-b": "Team B",
+        "team-c": "Team C"
+    };
+
+    const playersContainer =
+        document.getElementById("playersContainer");
+
+    const emptyState =
+        document.getElementById("emptyState");
+
+    const playerCount =
+        document.getElementById("playerCount");
+
+    const statusMessage =
+        document.getElementById("statusMessage");
+
+    // DISPLAY STATUS MESSAGE
+    function showMessage(message, type) {
+        statusMessage.textContent = message;
+        statusMessage.className = "message-state " + type;
+        statusMessage.style.display = "block";
+    }
+
+    function hideMessage() {
+        statusMessage.style.display = "none";
+    }
+
+    // INITIALS
+    function getInitials(name) {
+        return String(name)
+            .split(" ")
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(word => word.charAt(0).toUpperCase())
+            .join("");
+    }
+
+    // ESCAPE HTML
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    // UPDATE TEAM COUNTS
+    function updateStatistics() {
+        document.getElementById("totalPlayers").textContent =
+            players.length;
+
+        document.getElementById("teamACount").textContent =
+            players.filter(p => p.team === "team-a").length;
+
+        document.getElementById("teamBCount").textContent =
+            players.filter(p => p.team === "team-b").length;
+
+        document.getElementById("teamCCount").textContent =
+            players.filter(p => p.team === "team-c").length;
+    }
+
+    // CREATE PLAYER CARD
+    function createPlayerCard(player) {
+        const safeId = encodeURIComponent(player.id);
+
+        return `
+            <a class="player-card"
+               href="player-details.html?id=${safeId}">
+
+                <div class="player-avatar">
+                    ${escapeHTML(getInitials(player.name))}
+                </div>
+
+                <div class="player-info">
+                    <h4>${escapeHTML(player.name)}</h4>
+                    <p>${escapeHTML(teamNames[player.team] || "Unassigned")}</p>
+                </div>
+
+                <span class="player-link">›</span>
+            </a>
+        `;
+    }
+
+    // RENDER PLAYERS
+    function renderPlayers() {
+
+        const filteredPlayers = players.filter(player => {
+
+            const matchesTeam =
+                selectedTeam === "all" ||
+                player.team === selectedTeam;
+
+            const matchesSearch =
+                player.name.toLowerCase().includes(
+                    searchTerm.toLowerCase()
+                );
+
+            return matchesTeam && matchesSearch;
+        });
+
+        playersContainer.innerHTML = "";
+
+        playerCount.textContent =
+            `${filteredPlayers.length} player${filteredPlayers.length !== 1 ? "s" : ""}`;
+
+        if (filteredPlayers.length === 0) {
+            emptyState.style.display = "block";
+            return;
+        }
+
+        emptyState.style.display = "none";
+
+        const teamsToDisplay =
+            selectedTeam === "all"
+                ? ["team-a", "team-b", "team-c"]
+                : [selectedTeam];
+
+        teamsToDisplay.forEach(team => {
+
+            const teamPlayers = filteredPlayers.filter(
+                player => player.team === team
+            );
+
+            if (teamPlayers.length === 0) return;
+
+            const section = document.createElement("section");
+
+            section.innerHTML = `
+                <div class="team-heading">
+                    <h3>${teamNames[team]}</h3>
+                    <span>${teamPlayers.length} Players</span>
+                </div>
+
+                <div class="players-grid">
+                    ${teamPlayers.map(createPlayerCard).join("")}
+                </div>
+            `;
+
+            playersContainer.appendChild(section);
+        });
+    }
+
+    // LOAD PLAYERS FROM FIRESTORE IN REAL TIME
+    function loadPlayers() {
+
+        showMessage("Loading players from PHARMBALL database...", "loading-state");
+
+        unsubscribePlayers = db.collection("players")
+            .where("status", "==", "active")
+            .onSnapshot(snapshot => {
+
+                players = [];
+
+                snapshot.forEach(document => {
+                    const data = document.data();
+
+                    const team = data.teamId;
+
+                    // Only display players assigned to valid teams
+                    if (!teamNames[team]) return;
+
+                    if (!data.name) return;
+
+                    players.push({
+                        id: document.id,
+                        name: data.name,
+                        team: team
+                    });
+                });
+
+                // Consistent alphabetical ordering within each team
+                players.sort((a, b) =>
+                    a.name.localeCompare(b.name)
+                );
+
+                updateStatistics();
+                renderPlayers();
+
+                hideMessage();
+
+            }, error => {
+
+                console.error("Firestore player loading error:", error);
+
+                showMessage(
+                    "Unable to load players. Check your internet connection and Firestore security rules. Error: " + error.message,
+                    "error-state"
+                );
+
+                playerCount.textContent = "Unavailable";
+            });
+    }
+
+    // TEAM FILTER BUTTONS
+    document.querySelectorAll(".filter-btn").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            document.querySelectorAll(".filter-btn")
+                .forEach(btn => btn.classList.remove("active"));
+
+            button.classList.add("active");
+
+            selectedTeam = button.dataset.team;
+
+            renderPlayers();
+        });
+    });
+
+    // PLAYER SEARCH
+    document.getElementById("playerSearch")
+        .addEventListener("input", event => {
+
+            searchTerm = event.target.value.trim();
+
+            renderPlayers();
+        });
+
+    // MOBILE MENU
+    document.getElementById("menuButton")
+        .addEventListener("click", () => {
+
+            document.getElementById("mainNav")
+                .classList.toggle("show");
+        });
+
+    // START FIREBASE LISTENER
+    loadPlayers();
+
+    // CLEAN UP LISTENER WHEN PAGE IS UNLOADED
+    window.addEventListener("beforeunload", () => {
+        if (unsubscribePlayers) {
+            unsubscribePlayers();
+        }
+    });
+
+</script>
+
+</body>
+</html>
+

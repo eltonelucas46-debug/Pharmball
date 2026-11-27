@@ -1,0 +1,497 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08783e">
+<title>PHARMBALL | Matches & Fixtures</title>
+
+<style>
+:root {
+    --green:#08783e;
+    --dark-green:#07552e;
+    --light-green:#e9f7ee;
+    --white:#fff;
+    --background:#f5f8f5;
+    --text:#17251c;
+    --muted:#78857c;
+    --border:#e5ece6;
+    --red:#e34848;
+    --shadow:0 5px 20px rgba(0,0,0,.045);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--background);color:var(--text);padding-bottom:85px}
+a{text-decoration:none;color:inherit}
+button,input,select{font-family:inherit}
+
+.top-header{background:white;padding:14px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-icon{width:45px;height:45px;background:var(--green);color:white;display:grid;place-items:center;border-radius:12px;font-size:26px;font-weight:900}
+.brand h2{color:var(--dark-green);font-size:21px;font-weight:900}
+.brand h2 span{color:var(--green)}
+.brand small{font-size:9px;letter-spacing:2px;color:var(--muted)}
+.menu-button{display:none;border:none;padding:10px;background:var(--light-green);color:var(--green);border-radius:9px;font-size:21px;cursor:pointer}
+
+.main-nav{background:white;display:flex;padding:0 6%;gap:30px;border-bottom:1px solid var(--border)}
+.main-nav a{padding:16px 2px;color:var(--muted);font-size:13px;font-weight:700}
+.main-nav a.active,.main-nav a:hover{color:var(--green);border-bottom:3px solid var(--green)}
+
+.container{max-width:1200px;margin:auto;padding:27px 6%}
+.page-hero{background:linear-gradient(120deg,#07552e,#08783e,#159d56);padding:30px;border-radius:17px;color:white;margin-bottom:25px;position:relative;overflow:hidden}
+.page-hero::after{content:"⚽";position:absolute;right:7%;top:-15px;font-size:120px;opacity:.12}
+.eyebrow{font-size:10px;color:#c4efd2;letter-spacing:3px;font-weight:800;margin-bottom:10px}
+.page-hero h1{font-size:32px;margin-bottom:9px;font-weight:900}
+.page-hero p{color:#e1f5e7;font-size:13px}
+
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.section-heading h2{font-size:18px;font-weight:800}
+
+.filter-section{background:white;padding:20px;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:25px}
+.filter-title{font-size:13px;font-weight:800;margin-bottom:13px}
+.filter-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.filter-btn{background:#f3f7f3;color:var(--muted);border:1px solid var(--border);border-radius:30px;padding:10px 17px;font-size:11px;font-weight:800;cursor:pointer;transition:.2s}
+.filter-btn.active{background:var(--green);color:white;border-color:var(--green)}
+.search-box{width:100%;padding:13px;border:1px solid var(--border);background:#fafcfa;border-radius:9px;outline:none;font-size:13px}
+.search-box:focus{border-color:var(--green)}
+
+.matchday{margin-bottom:27px}
+.matchday-header{background:var(--light-green);padding:14px 17px;border-radius:10px 10px 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.matchday-header h3{color:var(--dark-green);font-size:13px;font-weight:900}
+.matchday-header span{font-size:10px;color:var(--green);font-weight:800}
+.match-list{display:flex;flex-direction:column}
+
+.match-card{background:white;border:1px solid var(--border);border-top:none;padding:20px;transition:.2s}
+.match-card:last-child{border-radius:0 0 12px 12px}
+.match-card:hover{background:#fbfefb}
+.match-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
+.match-time{font-size:11px;color:var(--muted);font-weight:700}
+.status{padding:6px 10px;border-radius:30px;font-size:9px;font-weight:900}
+.status.upcoming{background:#edf2f0;color:#68766d}
+.status.live{background:#ffebeb;color:var(--red)}
+.status.finished{background:var(--light-green);color:var(--green)}
+.match-body{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:12px}
+.team{display:flex;align-items:center;gap:12px;min-width:0}
+.team.away{flex-direction:row-reverse}
+.team-logo{width:48px;height:48px;min-width:48px;display:grid;place-items:center;border-radius:14px;background:var(--green);color:white;font-size:21px;font-weight:900}
+.team-name{font-size:12px;font-weight:900}
+.score{font-size:22px;font-weight:900;color:var(--dark-green);white-space:nowrap}
+.vs{color:var(--muted);font-size:12px;font-weight:900}
+.match-footer{border-top:1px solid var(--border);margin-top:18px;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.match-footer span{font-size:10px;color:var(--muted)}
+.details-link{color:var(--green);font-size:11px;font-weight:900}
+
+.empty-state,.loading-state{background:white;padding:40px 20px;text-align:center;border-radius:12px}
+.empty-state{border:1px dashed #cad8cc}
+.loading-state{border:1px solid var(--border);color:var(--muted);font-size:13px}
+.empty-state .icon{font-size:32px;margin-bottom:12px}
+.empty-state h3{font-size:15px;margin-bottom:8px}
+.empty-state p{color:var(--muted);font-size:12px;line-height:1.6}
+
+.loader{width:30px;height:30px;border:3px solid #e3eee6;border-top:3px solid var(--green);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 13px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.footer{background:var(--dark-green);color:white;text-align:center;padding:30px 15px}
+.footer h3{font-size:21px;margin-bottom:8px}
+.footer p{color:#c7e8d2;font-size:12px;margin-bottom:15px}
+.footer small{color:#b5d5bf;font-size:10px}
+
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 4px;z-index:200}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--muted);font-size:10px;font-weight:700}
+.bottom-nav a.active{color:var(--green)}
+
+@media(max-width:750px){
+.top-header{padding:12px 5%}
+.menu-button{display:block}
+.main-nav{display:none;flex-direction:column;gap:0;padding:10px 5%}
+.main-nav.show{display:flex}
+.main-nav a{padding:13px 5px;border-bottom:1px solid var(--border)}
+.main-nav a.active{border-bottom:1px solid var(--border)}
+.container{padding:20px 4%}
+.page-hero{padding:25px 20px}
+.page-hero h1{font-size:27px}
+.team{flex-direction:column;gap:7px}
+.team.away{flex-direction:column}
+.team-name{font-size:10px}
+.team-logo{width:42px;height:42px;min-width:42px}
+.score{font-size:20px}
+.match-card{padding:15px 10px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-header">
+<div class="brand">
+<div class="brand-icon">P</div>
+<div>
+<h2>PHARM<span>BALL</span></h2>
+<small>FOOTBALL LEAGUE</small>
+</div>
+</div>
+<button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+</header>
+
+<nav class="main-nav" id="mainNav">
+<a href="index.html">Home</a>
+<a href="matches.html" class="active">Matches</a>
+<a href="standings.html">Standings</a>
+<a href="teams.html">Teams</a>
+<a href="players.html">Players</a>
+<a href="statistics.html">Statistics</a>
+<a href="news.html">News</a>
+</nav>
+
+<main class="container">
+
+<section class="page-hero">
+<div class="eyebrow">PHARMBALL LEAGUE</div>
+<h1>Matches Centre</h1>
+<p>Follow every fixture, every result and every moment.</p>
+</section>
+
+<section class="filter-section">
+<div class="filter-title">Filter Matches</div>
+<div class="filter-buttons">
+<button class="filter-btn active" data-filter="all">All Matches</button>
+<button class="filter-btn" data-filter="upcoming">Upcoming</button>
+<button class="filter-btn" data-filter="live">Live</button>
+<button class="filter-btn" data-filter="finished">Full Time</button>
+</div>
+<input type="search" class="search-box" id="searchMatches" placeholder="Search by team name...">
+</section>
+
+<section>
+<div class="section-heading">
+<h2>League Fixtures & Results</h2>
+</div>
+
+<div id="matchesContainer">
+<div class="loading-state">
+<div class="loader"></div>
+Loading PHARMBALL fixtures...
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<h3>PHARMBALL</h3>
+<p>United by Football. Driven by Passion.</p>
+<small>© 2026 PHARMBALL Football League. All rights reserved.</small>
+</footer>
+
+<nav class="bottom-nav">
+<a href="index.html"><span>⌂</span>Home</a>
+<a href="matches.html" class="active"><span>▦</span>Matches</a>
+<a href="standings.html"><span>🏆</span>Table</a>
+<a href="teams.html"><span>♟</span>Teams</a>
+<a href="login.html"><span>⚙</span>Admin</a>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+apiKey:"AIzaSyCO_B5VI3r2hRZEK87BV20hsCHYL3nPVaE",
+authDomain:"pharmball.firebaseapp.com",
+projectId:"pharmball",
+storageBucket:"pharmball.firebasestorage.app",
+messagingSenderId:"569919975229",
+appId:"1:569919975229:web:b6f453cbe6512ef9129f54",
+measurementId:"G-Q68QTWSLSJ"
+};
+
+if (!firebase.apps.length) {
+firebase.initializeApp(firebaseConfig);
+}
+
+const db = firebase.firestore();
+
+const menuButton = document.getElementById("menuButton");
+const mainNav = document.getElementById("mainNav");
+const matchesContainer = document.getElementById("matchesContainer");
+const searchInput = document.getElementById("searchMatches");
+
+let matches = [];
+let teamNames = {};
+let currentFilter = "all";
+let firstMatchesSnapshotReceived = false;
+let teamsSnapshotReceived = false;
+let matchesSnapshot = null;
+let teamsSnapshot = null;
+let matchesError = null;
+let teamsError = null;
+
+menuButton.addEventListener("click", () => {
+mainNav.classList.toggle("show");
+menuButton.textContent = mainNav.classList.contains("show") ? "✕" : "☰";
+});
+
+function escapeHTML(value) {
+return String(value ?? "").replace(/[&<>"']/g, character => ({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+})[character]);
+}
+
+function formatMatchDate(value) {
+if (!value) return "Date to be confirmed";
+
+let date;
+
+if (value && typeof value.toDate === "function") {
+date = value.toDate();
+} else if (value instanceof Date) {
+date = value;
+} else if (typeof value === "string") {
+date = new Date(value + (value.length === 10 ? "T00:00:00" : ""));
+} else {
+return String(value);
+}
+
+if (isNaN(date.getTime())) return String(value);
+
+return date.toLocaleDateString("en-KE", {
+weekday:"long",
+day:"numeric",
+month:"long",
+year:"numeric"
+});
+}
+
+function getTeamName(teamId) {
+if (!teamId) return "Team TBC";
+
+return teamNames[teamId] || (
+teamId === "team-a" ? "Team A" :
+teamId === "team-b" ? "Team B" :
+teamId === "team-c" ? "Team C" :
+teamId
+);
+}
+
+function getStatusLabel(status) {
+const labels = {
+upcoming:"UPCOMING",
+live:"● LIVE",
+finished:"FULL TIME"
+};
+return labels[status] || status.toUpperCase();
+}
+
+function normalizeMatch(doc) {
+const data = doc.data();
+
+const homeTeamId = data.homeTeamId || "";
+const awayTeamId = data.awayTeamId || "";
+const status = String(data.status || "upcoming").toLowerCase();
+
+return {
+id:doc.id,
+home:getTeamName(homeTeamId),
+away:getTeamName(awayTeamId),
+homeTeamId,
+awayTeamId,
+date:formatMatchDate(data.date),
+time:data.kickoffTime || data.time || "Time TBC",
+status,
+homeScore:data.homeScore,
+awayScore:data.awayScore,
+venue:data.venue || "Venue to be confirmed",
+day:data.matchday || "League Match"
+};
+}
+
+function showLoading() {
+matchesContainer.innerHTML = `
+<div class="loading-state">
+<div class="loader"></div>
+Loading PHARMBALL fixtures...
+</div>`;
+}
+
+function showError(message) {
+matchesContainer.innerHTML = `
+<div class="empty-state">
+<div class="icon">⚠️</div>
+<h3>Unable to load matches</h3>
+<p>${escapeHTML(message)}</p>
+</div>`;
+}
+
+function renderMatches() {
+
+if (!firstMatchesSnapshotReceived) {
+showLoading();
+return;
+}
+
+if (matchesError) {
+showError("Please check your internet connection and Firestore permissions.");
+return;
+}
+
+const search = searchInput.value.trim().toLowerCase();
+
+const filtered = matches.filter(match => {
+const matchesStatus = currentFilter === "all" || match.status === currentFilter;
+const matchesSearch = match.home.toLowerCase().includes(search) ||
+match.away.toLowerCase().includes(search);
+
+return matchesStatus && matchesSearch;
+});
+
+if (filtered.length === 0) {
+matchesContainer.innerHTML = `
+<div class="empty-state">
+<div class="icon">⚽</div>
+<h3>${matches.length === 0 ? "No matches scheduled yet" : "No matches found"}</h3>
+<p>${matches.length === 0
+? "Fixtures will appear here once published by the league administrator."
+: "Try another filter or search term."}</p>
+</div>`;
+return;
+}
+
+const days = {};
+
+filtered.forEach(match => {
+const dateKey = match.date;
+if (!days[dateKey]) days[dateKey] = [];
+days[dateKey].push(match);
+});
+
+matchesContainer.innerHTML = Object.entries(days).map(([date, dayMatches]) => `
+<section class="matchday">
+<div class="matchday-header">
+<h3>${escapeHTML(date)}</h3>
+<span>${dayMatches.length} MATCH(ES)</span>
+</div>
+<div class="match-list">
+${dayMatches.map(match => {
+
+const hasScores = match.homeScore !== undefined &&
+match.homeScore !== null &&
+match.awayScore !== undefined &&
+match.awayScore !== null;
+
+const scoreDisplay = match.status === "upcoming"
+? '<span class="vs">VS</span>'
+: hasScores
+? `${escapeHTML(match.homeScore)} - ${escapeHTML(match.awayScore)}`
+: '<span class="vs">VS</span>';
+
+return `
+<article class="match-card">
+<div class="match-info">
+<span class="match-time">${escapeHTML(match.time)}</span>
+<span class="status ${escapeHTML(match.status)}">${escapeHTML(getStatusLabel(match.status))}</span>
+</div>
+
+<div class="match-body">
+<div class="team">
+<div class="team-logo">${escapeHTML(match.home.charAt(0))}</div>
+<div class="team-name">${escapeHTML(match.home)}</div>
+</div>
+
+<div class="score">${scoreDisplay}</div>
+
+<div class="team away">
+<div class="team-logo">${escapeHTML(match.away.charAt(0))}</div>
+<div class="team-name">${escapeHTML(match.away)}</div>
+</div>
+</div>
+
+<div class="match-footer">
+<span>${escapeHTML(match.venue)}</span>
+<a class="details-link" href="match-details.html?id=${encodeURIComponent(match.id)}">Match Details →</a>
+</div>
+</article>`;
+}).join("")}
+</div>
+</section>
+`).join("");
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+button.addEventListener("click", () => {
+document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+button.classList.add("active");
+currentFilter = button.dataset.filter;
+renderMatches();
+});
+});
+
+searchInput.addEventListener("input", renderMatches);
+
+/* Listen to teams and matches independently.
+   This prevents a slow team request from delaying fixtures. */
+
+function startTeamsListener() {
+teamsSnapshot = db.collection("teams").onSnapshot(snapshot => {
+teamNames = {};
+
+snapshot.forEach(doc => {
+const data = doc.data();
+if (data.name) teamNames[doc.id] = data.name;
+});
+
+teamsSnapshotReceived = true;
+
+if (matchesSnapshot) {
+matches = matchesSnapshot.docs.map(normalizeMatch);
+}
+
+renderMatches();
+
+}, error => {
+console.error("Teams loading error:", error);
+teamsError = error;
+teamsSnapshotReceived = true;
+renderMatches();
+});
+}
+
+function startMatchesListener() {
+matchesSnapshot = null;
+
+db.collection("matches").onSnapshot(snapshot => {
+matchesSnapshot = snapshot;
+firstMatchesSnapshotReceived = true;
+matchesError = null;
+
+matches = snapshot.docs.map(normalizeMatch);
+
+matches.sort((a, b) => {
+const first = a.date;
+const second = b.date;
+return first.localeCompare(second);
+});
+
+renderMatches();
+
+console.log("PHARMBALL matches loaded:", matches.length);
+
+}, error => {
+console.error("Match loading error:", error);
+firstMatchesSnapshotReceived = true;
+matchesError = error;
+renderMatches();
+});
+}
+
+function initializeMatches() {
+showLoading();
+startTeamsListener();
+startMatchesListener();
+}
+
+initializeMatches();
+</script>
+
+</body>
+</html>
+

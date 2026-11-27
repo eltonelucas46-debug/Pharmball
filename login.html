@@ -1,0 +1,856 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07552e">
+<title>Administrator Login | PHARMBALL</title>
+
+<style>
+:root {
+    --green:#08783e;
+    --dark-green:#07552e;
+    --green-light:#e9f7ee;
+    --green-soft:#f3faf5;
+    --white:#ffffff;
+    --background:#f5f8f5;
+    --text:#17251c;
+    --muted:#78857c;
+    --border:#e5ece6;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    min-height:100vh;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--background);
+    color:var(--text);
+    display:flex;
+    flex-direction:column;
+}
+
+a {
+    text-decoration:none;
+    color:inherit;
+}
+
+.header {
+    background:white;
+    padding:16px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.brand-icon {
+    width:44px;
+    height:44px;
+    background:var(--green);
+    color:white;
+    border-radius:10px;
+    display:grid;
+    place-items:center;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.brand h2 {
+    font-size:21px;
+    color:var(--dark-green);
+    letter-spacing:.5px;
+}
+
+.brand h2 span {
+    color:var(--green);
+}
+
+.brand small {
+    display:block;
+    font-size:9px;
+    letter-spacing:2px;
+    color:var(--muted);
+    margin-top:3px;
+}
+
+.back-home {
+    color:var(--green);
+    font-size:13px;
+    font-weight:bold;
+}
+
+.main-content {
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 18px;
+}
+
+.login-card {
+    background:white;
+    width:100%;
+    max-width:440px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:32px;
+    box-shadow:0 8px 30px rgba(0,0,0,.06);
+}
+
+.login-icon {
+    width:65px;
+    height:65px;
+    background:var(--green-light);
+    color:var(--green);
+    border-radius:16px;
+    display:grid;
+    place-items:center;
+    font-size:30px;
+    margin:0 auto 18px;
+}
+
+.login-heading {
+    text-align:center;
+    margin-bottom:28px;
+}
+
+.login-heading h1 {
+    color:var(--dark-green);
+    font-size:24px;
+    margin-bottom:9px;
+}
+
+.login-heading p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+}
+
+.security-label {
+    display:inline-block;
+    background:var(--green-light);
+    color:var(--green);
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:bold;
+    letter-spacing:1px;
+    margin-top:13px;
+}
+
+.form-group {
+    margin-bottom:19px;
+}
+
+.form-group label {
+    display:block;
+    font-size:12px;
+    font-weight:bold;
+    color:var(--dark-green);
+    margin-bottom:9px;
+}
+
+.input-wrapper {
+    position:relative;
+}
+
+.input-wrapper input {
+    width:100%;
+    padding:14px 43px 14px 14px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    font-size:13px;
+    outline:none;
+    color:var(--text);
+    background:white;
+}
+
+.input-wrapper input:focus {
+    border-color:var(--green);
+    box-shadow:0 0 0 3px rgba(8,120,62,.08);
+}
+
+.input-wrapper input::placeholder {
+    color:#a4aea7;
+}
+
+.toggle-password {
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-size:17px;
+    color:var(--muted);
+    padding:3px;
+}
+
+.form-options {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+}
+
+.remember {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:11px;
+    color:var(--muted);
+}
+
+.remember input {
+    accent-color:var(--green);
+}
+
+.forgot-link {
+    color:var(--green);
+    font-size:11px;
+    font-weight:bold;
+    background:none;
+    border:none;
+    cursor:pointer;
+}
+
+.login-button {
+    width:100%;
+    padding:15px;
+    background:var(--green);
+    color:white;
+    border:none;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.login-button:hover {
+    background:var(--dark-green);
+}
+
+.login-button:disabled {
+    opacity:.65;
+    cursor:not-allowed;
+}
+
+.message {
+    display:none;
+    margin-top:17px;
+    padding:12px;
+    border-radius:8px;
+    font-size:11px;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+}
+
+.message.error,
+.message.info,
+.message.success {
+    display:block;
+}
+
+.message.error {
+    color:#a32b2b;
+    background:#fff0f0;
+    border:1px solid #f5d0d0;
+}
+
+.message.info {
+    color:var(--dark-green);
+    background:var(--green-light);
+    border:1px solid #cce9d5;
+}
+
+.message.success {
+    color:#07552e;
+    background:#e9f7ee;
+    border:1px solid #cce9d5;
+}
+
+.login-security {
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:14px;
+    margin-top:23px;
+    background:var(--green-soft);
+    border-radius:9px;
+}
+
+.login-security span {
+    font-size:17px;
+}
+
+.login-security p {
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.6;
+}
+
+.footer {
+    background:#073d23;
+    color:white;
+    text-align:center;
+    padding:22px 15px;
+}
+
+.footer h3 {
+    letter-spacing:2px;
+    font-size:15px;
+    margin-bottom:7px;
+}
+
+.footer p {
+    color:#c5d9cc;
+    font-size:11px;
+    margin-bottom:10px;
+}
+
+.footer small {
+    color:#a9c1b1;
+    font-size:10px;
+}
+
+@media(max-width:480px) {
+    .header {
+        padding:13px 5%;
+    }
+
+    .brand h2 {
+        font-size:18px;
+    }
+
+    .back-home {
+        font-size:11px;
+    }
+
+    .login-card {
+        padding:25px 19px;
+    }
+
+    .login-heading h1 {
+        font-size:21px;
+    }
+
+    .form-options {
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+            <h2>PHARM<span>BALL</span></h2>
+            <small>ADMINISTRATION PORTAL</small>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-home">
+        ← Back to League
+    </a>
+</header>
+
+<main class="main-content">
+    <section class="login-card">
+
+        <div class="login-icon">🔐</div>
+
+        <div class="login-heading">
+            <h1>Administrator Login</h1>
+            <p>
+                Sign in to access the PHARMBALL league
+                management system.
+            </p>
+            <span class="security-label">
+                RESTRICTED ADMINISTRATOR ACCESS
+            </span>
+        </div>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-wrapper">
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="username"
+                        required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                        aria-label="Show password">
+                        👁
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <label class="remember">
+                    <input type="checkbox" id="rememberEmail">
+                    Remember email
+                </label>
+
+                <button
+                    type="button"
+                    class="forgot-link"
+                    id="forgotPassword">
+                    Forgot password?
+                </button>
+            </div>
+
+            <button
+                type="submit"
+                class="login-button"
+                id="loginButton">
+                Sign In to Dashboard →
+            </button>
+
+            <div
+                class="message"
+                id="message"
+                role="status"
+                aria-live="polite">
+            </div>
+
+        </form>
+
+        <div class="login-security">
+            <span>🛡️</span>
+            <p>
+                This portal is reserved for the PHARMBALL
+                super administrator and officially appointed
+                team coaches. Access is controlled through
+                Firebase Authentication and account permissions.
+            </p>
+        </div>
+
+    </section>
+</main>
+
+<footer class="footer">
+    <h3>PHARMBALL</h3>
+    <p>United by Football. Driven by Passion.</p>
+    <small>
+        © 2026 PHARMBALL Football League. All rights reserved.
+    </small>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+"use strict";
+
+// ========================================
+// 1. FIREBASE CONFIGURATION
+// ========================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCO_B5VI3r2hRZEK87BV20hsCHYL3nPVaE",
+    authDomain: "pharmball.firebaseapp.com",
+    projectId: "pharmball",
+    storageBucket: "pharmball.firebasestorage.app",
+    messagingSenderId: "569919975229",
+    appId: "1:569919975229:web:b6f453cbe6512ef9129f54",
+    measurementId: "G-Q68QTWSLSJ"
+};
+
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// ========================================
+// 2. PAGE ELEMENTS
+// ========================================
+
+const loginForm = document.getElementById("loginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const loginButton = document.getElementById("loginButton");
+const message = document.getElementById("message");
+const rememberEmail = document.getElementById("rememberEmail");
+const togglePassword = document.getElementById("togglePassword");
+const forgotPassword = document.getElementById("forgotPassword");
+
+let loginInProgress = false;
+
+// ========================================
+// 3. MESSAGE HANDLER
+// ========================================
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+function clearMessage() {
+    message.textContent = "";
+    message.className = "message";
+}
+
+function setLoading(loading) {
+    loginButton.disabled = loading;
+    loginButton.textContent = loading
+        ? "Authenticating..."
+        : "Sign In to Dashboard →";
+}
+
+function firebaseError(error) {
+
+    const errors = {
+        "auth/invalid-email":
+            "Please enter a valid email address.",
+
+        "auth/user-not-found":
+            "Incorrect email or password.",
+
+        "auth/wrong-password":
+            "Incorrect email or password.",
+
+        "auth/invalid-credential":
+            "Incorrect email or password.",
+
+        "auth/too-many-requests":
+            "Too many attempts. Please try again later.",
+
+        "auth/network-request-failed":
+            "Network error. Check your internet connection.",
+
+        "auth/user-disabled":
+            "This account has been disabled.",
+
+        "auth/operation-not-allowed":
+            "Email and Password authentication is not enabled.",
+
+        "auth/invalid-api-key":
+            "Firebase API configuration is invalid.",
+
+        "auth/unauthorized-domain":
+            "This website domain is not authorized in Firebase Authentication.",
+
+        "auth/requires-recent-login":
+            "Please sign in again before performing this action."
+    };
+
+    return errors[error.code] ||
+        error.message ||
+        "An unexpected error occurred.";
+}
+
+// ========================================
+// 4. REMEMBER EMAIL
+// ========================================
+
+try {
+    const savedEmail = localStorage.getItem(
+        "pharmball_admin_email"
+    );
+
+    if (savedEmail) {
+        emailInput.value = savedEmail;
+        rememberEmail.checked = true;
+    }
+} catch (error) {
+    console.warn("Email preference unavailable:", error);
+}
+
+// ========================================
+// 5. SHOW / HIDE PASSWORD
+// ========================================
+
+togglePassword.addEventListener("click", () => {
+
+    const showing = passwordInput.type === "password";
+
+    passwordInput.type = showing ? "text" : "password";
+
+    togglePassword.textContent = showing ? "🙈" : "👁";
+
+    togglePassword.setAttribute(
+        "aria-label",
+        showing ? "Hide password" : "Show password"
+    );
+
+});
+
+// ========================================
+// 6. VERIFY FIRESTORE USER ROLE
+// ========================================
+
+async function verifyUserRole(user) {
+
+    const userDocument = await db
+        .collection("users")
+        .doc(user.uid)
+        .get();
+
+    if (!userDocument.exists) {
+        throw new Error(
+            "Your account has no PHARMBALL role record. Contact the super administrator."
+        );
+    }
+
+    const profile = userDocument.data();
+
+    if (profile.active !== true) {
+        throw new Error(
+            "Your PHARMBALL account is inactive. Contact the super administrator."
+        );
+    }
+
+    if (!["superAdmin", "coach"].includes(profile.role)) {
+        throw new Error(
+            "Your account does not have an authorized PHARMBALL role."
+        );
+    }
+
+    // Coach-specific verification
+    if (profile.role === "coach") {
+
+        const validTeams = [
+            "team-a",
+            "team-b",
+            "team-c"
+        ];
+
+        if (!validTeams.includes(profile.teamId)) {
+            throw new Error(
+                "Your coach account has no valid team assignment."
+            );
+        }
+
+        const teamDocument = await db
+            .collection("teams")
+            .doc(profile.teamId)
+            .get();
+
+        if (!teamDocument.exists) {
+            throw new Error(
+                "Your assigned team could not be found."
+            );
+        }
+
+        const team = teamDocument.data();
+
+        if (team.coachUid !== user.uid) {
+            throw new Error(
+                "Your team assignment does not match the official coach record."
+            );
+        }
+    }
+
+    return profile;
+}
+
+// ========================================
+// 7. AUTHENTICATED USER CHECK
+// ========================================
+
+auth.onAuthStateChanged(async user => {
+
+    if (!user) {
+        return;
+    }
+
+    try {
+
+        showMessage(
+            "Checking your existing PHARMBALL session...",
+            "info"
+        );
+
+        const profile = await verifyUserRole(user);
+
+        showMessage(
+            "Your account is verified. Opening dashboard...",
+            "success"
+        );
+
+        window.location.replace("dashboard.html");
+
+    } catch (error) {
+
+        console.error("Session verification failed:", error);
+
+        await auth.signOut().catch(() => {});
+
+        showMessage(
+            error.code === "permission-denied"
+                ? "Permission denied while checking your account. Check your Firestore security rules."
+                : error.message || "Your account could not be verified.",
+            "error"
+        );
+    }
+});
+
+// ========================================
+// 8. LOGIN
+// ========================================
+
+loginForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (loginInProgress) {
+        return;
+    }
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+        showMessage(
+            "Please enter your email and password.",
+            "error"
+        );
+        return;
+    }
+
+    loginInProgress = true;
+    setLoading(true);
+    clearMessage();
+
+    try {
+
+        const credential = await auth.signInWithEmailAndPassword(
+            email,
+            password
+        );
+
+        await verifyUserRole(credential.user);
+
+        // Remember email only, never the password
+        try {
+            if (rememberEmail.checked) {
+                localStorage.setItem(
+                    "pharmball_admin_email",
+                    email
+                );
+            } else {
+                localStorage.removeItem(
+                    "pharmball_admin_email"
+                );
+            }
+        } catch (storageError) {
+            console.warn("Could not save email preference:", storageError);
+        }
+
+        showMessage(
+            "Authentication successful. Redirecting to your dashboard...",
+            "success"
+        );
+
+        window.location.replace("dashboard.html");
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        if (auth.currentUser) {
+            await auth.signOut().catch(() => {});
+        }
+
+        showMessage(
+            error.code === "permission-denied"
+                ? "You signed in, but your account permissions could not be verified. Check your Firestore rules."
+                : firebaseError(error),
+            "error"
+        );
+
+        loginInProgress = false;
+        setLoading(false);
+    }
+
+});
+
+// ========================================
+// 9. PASSWORD RESET
+// ========================================
+
+forgotPassword.addEventListener("click", async () => {
+
+    const email = emailInput.value.trim();
+
+    if (!email) {
+        showMessage(
+            "Enter your registered email address first.",
+            "error"
+        );
+
+        emailInput.focus();
+        return;
+    }
+
+    forgotPassword.disabled = true;
+
+    try {
+
+        await auth.sendPasswordResetEmail(email);
+
+        showMessage(
+            "If an account exists for this email, Firebase will send a password reset link. Check your inbox.",
+            "success"
+        );
+
+    } catch (error) {
+
+        showMessage(
+            firebaseError(error),
+            "error"
+        );
+
+    } finally {
+        forgotPassword.disabled = false;
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+

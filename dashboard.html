@@ -1,0 +1,1252 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07552e">
+<title>PHARMBALL | Admin Dashboard</title>
+
+<style>
+:root {
+    --green:#08783e;
+    --dark-green:#07552e;
+    --green-light:#e9f7ee;
+    --green-soft:#f3faf5;
+    --white:#fff;
+    --background:#f5f8f5;
+    --text:#17251c;
+    --muted:#78857c;
+    --border:#e5ece6;
+    --gold:#e6b83f;
+    --shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--background);
+    color:var(--text);
+}
+
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+.top-header{
+    background:white;
+    padding:15px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:var(--shadow);
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.brand-icon{
+    background:var(--green);
+    color:white;
+    width:43px;
+    height:43px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.brand h2{
+    font-size:21px;
+    color:var(--dark-green);
+}
+
+.brand h2 span{color:var(--green)}
+
+.brand small{
+    font-size:10px;
+    letter-spacing:2px;
+    color:var(--muted);
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.menu-button{
+    border:0;
+    background:var(--green-light);
+    color:var(--green);
+    font-size:25px;
+    padding:7px 12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.logout-button{
+    background:#fff0f0;
+    color:#a32b2b;
+    border:0;
+    border-radius:8px;
+    padding:10px 13px;
+    font-size:12px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.main-nav{
+    background:var(--dark-green);
+    padding:12px 6%;
+    display:flex;
+    gap:25px;
+    overflow-x:auto;
+}
+
+.main-nav a{
+    color:white;
+    font-size:13px;
+    white-space:nowrap;
+}
+
+.main-nav a:hover{color:var(--gold)}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:30px 6%;
+}
+
+.welcome{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.welcome h1{
+    font-size:27px;
+    color:var(--dark-green);
+    margin-bottom:7px;
+}
+
+.welcome p{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.6;
+}
+
+.season{
+    background:var(--green-light);
+    color:var(--green);
+    padding:9px 13px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.profile-panel{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:17px;
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.profile-details strong{
+    display:block;
+    color:var(--dark-green);
+    font-size:15px;
+    margin-bottom:5px;
+}
+
+.profile-details small{
+    color:var(--muted);
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+
+.role-badge{
+    display:inline-block;
+    background:var(--green-light);
+    color:var(--green);
+    padding:8px 12px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.section-title{
+    font-size:19px;
+    color:var(--dark-green);
+    margin:28px 0 15px;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.stat-card{
+    background:white;
+    padding:20px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    box-shadow:var(--shadow);
+}
+
+.stat-icon{
+    font-size:24px;
+    margin-bottom:12px;
+}
+
+.stat-card h2{
+    font-size:27px;
+    color:var(--green);
+    margin-bottom:5px;
+}
+
+.stat-card p{
+    font-size:12px;
+    color:var(--muted);
+}
+
+.content-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:18px;
+}
+
+.panel{
+    background:white;
+    padding:20px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    box-shadow:var(--shadow);
+}
+
+.panel h3{
+    font-size:16px;
+    color:var(--dark-green);
+    margin-bottom:15px;
+}
+
+.team-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.team-row:last-child{border:0}
+
+.team-name{
+    font-weight:bold;
+    font-size:14px;
+}
+
+.team-description{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.pending{
+    font-size:11px;
+    color:#99751a;
+    background:#fff7df;
+    padding:6px 9px;
+    border-radius:20px;
+}
+
+.quick-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+.quick-link{
+    border:1px solid var(--border);
+    padding:15px;
+    border-radius:10px;
+    display:block;
+    transition:.2s;
+}
+
+.quick-link:hover{
+    border-color:var(--green);
+    background:var(--green-soft);
+}
+
+.quick-link strong{
+    display:block;
+    font-size:13px;
+    margin:7px 0 4px;
+    color:var(--dark-green);
+}
+
+.quick-link small{
+    font-size:11px;
+    color:var(--muted);
+}
+
+.quick-icon{font-size:22px}
+
+.management-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.management-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+}
+
+.management-card h3{
+    font-size:15px;
+    color:var(--dark-green);
+    margin:10px 0 7px;
+}
+
+.management-card p{
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.6;
+    margin-bottom:13px;
+}
+
+.action-link{
+    display:inline-block;
+    background:var(--green);
+    color:white;
+    padding:9px 13px;
+    border-radius:7px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.action-link:hover{background:var(--dark-green)}
+
+.empty-state{
+    text-align:center;
+    padding:25px 10px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+.empty-state span{
+    display:block;
+    font-size:27px;
+    margin-bottom:8px;
+}
+
+.role-info{
+    background:var(--green-soft);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+    line-height:1.7;
+    font-size:13px;
+}
+
+.status-message{
+    padding:13px;
+    border-radius:9px;
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:18px;
+    display:none;
+    overflow-wrap:anywhere;
+}
+
+.status-message.error{
+    display:block;
+    background:#fff0f0;
+    color:#a32b2b;
+}
+
+.status-message.info{
+    display:block;
+    background:var(--green-light);
+    color:var(--dark-green);
+}
+
+.loading{
+    text-align:center;
+    padding:70px 15px;
+    color:var(--muted);
+    font-size:14px;
+}
+
+.footer{
+    background:var(--dark-green);
+    color:white;
+    text-align:center;
+    padding:28px 15px;
+    margin-top:35px;
+}
+
+.footer h3{
+    letter-spacing:2px;
+    margin-bottom:8px;
+}
+
+.footer p{
+    font-size:13px;
+    margin-bottom:10px;
+}
+
+.footer small{
+    font-size:11px;
+    color:#c9dfd0;
+}
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:white;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-around;
+    padding:10px 3%;
+    z-index:20;
+}
+
+.bottom-nav a{
+    font-size:10px;
+    color:var(--muted);
+    text-align:center;
+}
+
+.bottom-nav span{
+    display:block;
+    font-size:19px;
+    margin-bottom:3px;
+}
+
+.bottom-nav a.active{
+    color:var(--green);
+    font-weight:bold;
+}
+
+.hidden{display:none!important}
+
+@media(max-width:750px){
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .content-grid{grid-template-columns:1fr}
+    .management-grid{grid-template-columns:1fr}
+    .main-nav{
+        display:none;
+        flex-direction:column;
+    }
+    .main-nav.show{display:flex}
+    .container{padding:23px 5% 90px}
+    .welcome h1{font-size:23px}
+    .logout-button{padding:9px}
+}
+
+@media(max-width:360px){
+    .stats-grid{gap:9px}
+    .stat-card{padding:14px}
+    .stat-card h2{font-size:23px}
+    .quick-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loadingScreen" class="loading">
+    <div style="font-size:32px;margin-bottom:12px">⚽</div>
+    Verifying PHARMBALL account and loading dashboard...
+</div>
+
+<div id="dashboardContent" class="hidden">
+
+<header class="top-header">
+
+    <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+            <h2>PHARM<span>BALL</span></h2>
+            <small>ADMINISTRATION</small>
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <button class="logout-button" id="logoutButton">Logout</button>
+        <button class="menu-button" id="menuButton"
+                aria-label="Toggle navigation">☰</button>
+    </div>
+
+</header>
+
+<nav class="main-nav" id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="matches.html">Matches</a>
+    <a href="fixtures.html">Fixtures</a>
+    <a href="results.html">Results</a>
+    <a href="standings.html">Standings</a>
+    <a href="teams.html">Teams</a>
+    <a href="players.html">Players</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="news.html">News</a>
+</nav>
+
+<main class="container">
+
+    <section class="welcome">
+        <div>
+            <h1 id="welcomeHeading">Administration Dashboard</h1>
+            <p id="welcomeDescription">
+                Manage the PHARMBALL Football League.
+            </p>
+        </div>
+
+        <div class="season">2026/2027 SEASON</div>
+    </section>
+
+    <div class="profile-panel">
+        <div class="profile-details">
+            <strong id="profileName">Loading profile...</strong>
+            <small id="profileEmail"></small>
+        </div>
+
+        <span class="role-badge" id="roleBadge">
+            Verifying role
+        </span>
+    </div>
+
+    <div id="statusMessage" class="status-message"></div>
+
+    <h2 class="section-title">League Overview</h2>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">⚽</div>
+            <h2 id="teamCount">—</h2>
+            <p>Registered Teams</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <h2 id="playerCount">—</h2>
+            <p id="playerCountLabel">Active Players</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <h2 id="fixtureCount">—</h2>
+            <p>Recorded Fixtures</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <h2 id="resultCount">—</h2>
+            <p>Recorded Results</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">League Management</h2>
+
+    <section class="management-grid" id="managementGrid">
+
+        <div class="management-card">
+            <div class="quick-icon">👤</div>
+            <h3>Player Management</h3>
+            <p>View registered players and team squads.</p>
+            <a href="players.html" class="action-link">View Players</a>
+        </div>
+
+        <div class="management-card">
+            <div class="quick-icon">🛡️</div>
+            <h3>Team Management</h3>
+            <p>View league teams and their information.</p>
+            <a href="teams.html" class="action-link">View Teams</a>
+        </div>
+
+        <div class="management-card">
+            <div class="quick-icon">📅</div>
+            <h3>Match Management</h3>
+            <p>View scheduled matches and recorded results.</p>
+            <a href="fixtures.html" class="action-link">View Fixtures</a>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Quick Access</h2>
+
+    <section class="content-grid">
+
+        <div class="panel">
+            <h3>Team Summary</h3>
+            <div id="teamSummary">
+                <div class="empty-state">Loading teams...</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Quick Links</h3>
+
+            <div class="quick-grid">
+
+                <a class="quick-link" href="fixtures.html">
+                    <div class="quick-icon">🗓️</div>
+                    <strong>Fixtures</strong>
+                    <small>View scheduled matches</small>
+                </a>
+
+                <a class="quick-link" href="results.html">
+                    <div class="quick-icon">🏆</div>
+                    <strong>Results</strong>
+                    <small>View match results</small>
+                </a>
+
+                <a class="quick-link" href="standings.html">
+                    <div class="quick-icon">📊</div>
+                    <strong>Standings</strong>
+                    <small>League table</small>
+                </a>
+
+                <a class="quick-link" href="statistics.html">
+                    <div class="quick-icon">📈</div>
+                    <strong>Statistics</strong>
+                    <small>League performance</small>
+                </a>
+
+            </div>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Recent Administrative Activity</h2>
+
+    <section class="panel">
+        <div class="empty-state">
+            <span>📋</span>
+            Activity history will appear here after
+            activity logging is connected.
+        </div>
+    </section>
+
+    <h2 class="section-title">Your Permissions</h2>
+
+    <section class="role-info" id="roleInformation">
+        Loading account permissions...
+    </section>
+
+</main>
+
+<footer class="footer">
+    <h3>PHARMBALL</h3>
+    <p>United by Football. Driven by Passion.</p>
+    <small>© 2026 PHARMBALL Football League. All rights reserved.</small>
+</footer>
+
+<nav class="bottom-nav">
+    <a href="index.html"><span>⌂</span>Home</a>
+    <a href="fixtures.html"><span>▦</span>Fixtures</a>
+    <a href="standings.html"><span>🏆</span>Table</a>
+    <a href="teams.html"><span>♟</span>Teams</a>
+    <a href="dashboard.html" class="active"><span>⚙</span>Admin</a>
+</nav>
+
+</div>
+
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+
+// =====================================
+// 1. FIREBASE CONFIGURATION
+// =====================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCO_B5VI3r2hRZEK87BV20hsCHYL3nPVaE",
+    authDomain: "pharmball.firebaseapp.com",
+    projectId: "pharmball",
+    storageBucket: "pharmball.firebasestorage.app",
+    messagingSenderId: "569919975229",
+    appId: "1:569919975229:web:b6f453cbe6512ef9129f54",
+    measurementId: "G-Q68QTWSLSJ"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let currentUser = null;
+let currentProfile = null;
+let currentTeamId = null;
+
+let unsubscribeTeams = null;
+let unsubscribePlayers = null;
+let unsubscribeMatches = null;
+
+let dashboardData = {
+    teams: [],
+    players: [],
+    matches: [],
+    teamsLoaded: false,
+    playersLoaded: false,
+    matchesLoaded: false
+};
+
+
+// =====================================
+// 2. ELEMENTS
+// =====================================
+
+const loadingScreen = document.getElementById("loadingScreen");
+const dashboardContent = document.getElementById("dashboardContent");
+const statusMessage = document.getElementById("statusMessage");
+
+
+// =====================================
+// 3. STATUS MESSAGE
+// =====================================
+
+function showStatus(text,type="info") {
+    statusMessage.textContent = text;
+    statusMessage.className = "status-message " + type;
+}
+
+function hideStatus() {
+    statusMessage.textContent = "";
+    statusMessage.className = "status-message";
+}
+
+function showDashboard() {
+    dashboardContent.classList.remove("hidden");
+    loadingScreen.classList.add("hidden");
+}
+
+
+// =====================================
+// 4. VALIDATE MATCH SCORE
+// =====================================
+
+function validScore(value) {
+
+    if (value === null || value === undefined || value === "") {
+        return false;
+    }
+
+    const number = Number(value);
+
+    return Number.isFinite(number) && number >= 0;
+}
+
+
+// =====================================
+// 5. LOGOUT
+// =====================================
+
+document.getElementById("logoutButton")
+.addEventListener("click", async () => {
+
+    const button = document.getElementById("logoutButton");
+
+    button.disabled = true;
+    button.textContent = "Signing out...";
+
+    stopDashboardListeners();
+
+    try {
+        await auth.signOut();
+        window.location.replace("login.html");
+    } catch(error) {
+        showStatus("Could not sign out: " + error.message,"error");
+        button.disabled = false;
+        button.textContent = "Logout";
+    }
+
+});
+
+
+// =====================================
+// 6. MOBILE NAVIGATION
+// =====================================
+
+document.getElementById("menuButton")
+.addEventListener("click", () => {
+    document.getElementById("mainNav").classList.toggle("show");
+});
+
+
+// =====================================
+// 7. VERIFY ACCOUNT
+// =====================================
+
+async function verifyAccount(user) {
+
+    const userDoc = await db.collection("users")
+        .doc(user.uid)
+        .get();
+
+    if (!userDoc.exists) {
+        throw new Error("No PHARMBALL role record exists for this account.");
+    }
+
+    const profile = userDoc.data();
+
+    if (profile.active !== true) {
+        throw new Error("Your PHARMBALL account is inactive.");
+    }
+
+    if (!["superAdmin","coach"].includes(profile.role)) {
+        throw new Error("Your account has an unauthorized role.");
+    }
+
+    currentTeamId = null;
+
+    if (profile.role === "coach") {
+
+        const allowedTeams = ["team-a","team-b","team-c"];
+
+        if (!allowedTeams.includes(profile.teamId)) {
+            throw new Error("Your team assignment is invalid.");
+        }
+
+        const teamDoc = await db.collection("teams")
+            .doc(profile.teamId)
+            .get();
+
+        if (!teamDoc.exists) {
+            throw new Error("Your assigned team does not exist.");
+        }
+
+        if (teamDoc.data().coachUid !== user.uid) {
+            throw new Error("Your assigned team does not match the coach record.");
+        }
+
+        currentTeamId = profile.teamId;
+    }
+
+    currentProfile = profile;
+    currentUser = user;
+
+    return profile;
+}
+
+
+// =====================================
+// 8. ROLE-BASED DASHBOARD
+// =====================================
+
+function configureDashboard() {
+
+    const isAdmin = currentProfile.role === "superAdmin";
+
+    const name = currentProfile.displayName ||
+        (isAdmin ? "PHARMBALL Administrator" : "Team Coach");
+
+    document.getElementById("profileName").textContent = name;
+    document.getElementById("profileEmail").textContent =
+        currentUser.email || "";
+
+    document.getElementById("roleBadge").textContent =
+        isAdmin ? "SUPER ADMINISTRATOR" : "TEAM COACH";
+
+    document.getElementById("welcomeHeading").textContent =
+        isAdmin ? "Administration Dashboard" : "Team Coach Dashboard";
+
+    document.getElementById("welcomeDescription").textContent =
+        isAdmin
+        ? "Manage the entire PHARMBALL Football League."
+        : "Manage and monitor your assigned PHARMBALL team.";
+
+    document.getElementById("roleInformation").textContent =
+        isAdmin
+        ? "SUPER ADMINISTRATOR: Full league administration. You can manage teams, players, coach accounts, transfers, fixtures and results. Management actions are subject to the permissions configured in Firebase."
+        : "TEAM COACH: You are assigned to " + currentTeamId +
+          ". You can view league information and your team's details. Team editing and transfer requests are controlled by the administrator and Firebase security rules.";
+
+    document.getElementById("playerCountLabel").textContent =
+        isAdmin ? "Active Players" : "Active Players in My Team";
+
+    const managementGrid = document.getElementById("managementGrid");
+
+    if (!isAdmin) {
+
+        managementGrid.innerHTML = `
+            <div class="management-card">
+                <div class="quick-icon">👥</div>
+                <h3>My Team</h3>
+                <p>View your assigned squad and team information.</p>
+                <a href="team-details.html?id=${encodeURIComponent(currentTeamId)}"
+                   class="action-link">View My Team</a>
+            </div>
+
+            <div class="management-card">
+                <div class="quick-icon">⚽</div>
+                <h3>League Players</h3>
+                <p>View the registered PHARMBALL players.</p>
+                <a href="players.html" class="action-link">View Players</a>
+            </div>
+
+            <div class="management-card">
+                <div class="quick-icon">📅</div>
+                <h3>League Matches</h3>
+                <p>View the league match schedule.</p>
+                <a href="matches.html" class="action-link">View Matches</a>
+            </div>
+        `;
+
+    } else {
+
+        managementGrid.innerHTML = `
+            <div class="management-card">
+                <div class="quick-icon">👤</div>
+                <h3>Player Management</h3>
+                <p>Register, edit, archive and transfer players.</p>
+                <a href="players.html" class="action-link">Manage Players</a>
+            </div>
+
+            <div class="management-card">
+                <div class="quick-icon">🛡️</div>
+                <h3>Team Management</h3>
+                <p>Manage teams, team names and coach assignments.</p>
+                <a href="teams.html" class="action-link">Manage Teams</a>
+            </div>
+
+            <div class="management-card">
+                <div class="quick-icon">📅</div>
+                <h3>Match Management</h3>
+                <p>Schedule Friday and Saturday fixtures and record results.</p>
+                <a href="fixtures.html" class="action-link">Manage Fixtures</a>
+            </div>
+        `;
+    }
+}
+
+
+// =====================================
+// 9. TEAM SUMMARY
+// =====================================
+
+function renderTeamSummary() {
+
+    if (!dashboardData.teamsLoaded ||
+        !dashboardData.playersLoaded) {
+        return;
+    }
+
+    const summary = document.getElementById("teamSummary");
+    summary.innerHTML = "";
+
+    const teams = dashboardData.teams;
+
+    const visibleTeams = currentProfile.role === "coach"
+        ? teams.filter(team => team.id === currentTeamId)
+        : teams;
+
+    document.getElementById("teamCount").textContent = teams.length;
+
+    if (visibleTeams.length === 0) {
+        summary.innerHTML = `
+            <div class="empty-state">No team records found.</div>
+        `;
+        return;
+    }
+
+    visibleTeams.forEach(team => {
+
+        const playerCount = dashboardData.players.filter(player =>
+            player.teamId === team.id &&
+            player.status === "active"
+        ).length;
+
+        let coachName = "Not assigned";
+
+        if (team.coachUid === currentUser.uid) {
+            coachName = currentProfile.displayName || "Assigned coach";
+        } else if (team.coachUid) {
+            coachName = currentProfile.role === "superAdmin"
+                ? (team.coachName || "Assigned coach")
+                : "Assigned coach";
+        }
+
+        const row = document.createElement("div");
+        row.className = "team-row";
+
+        const details = document.createElement("div");
+
+        const name = document.createElement("div");
+        name.className = "team-name";
+        name.textContent = team.name || team.id;
+
+        const description = document.createElement("div");
+        description.className = "team-description";
+        description.textContent =
+            playerCount + " active players • " + coachName;
+
+        details.append(name,description);
+
+        const link = document.createElement("a");
+        link.className = "pending";
+        link.href = "team-details.html?id=" +
+            encodeURIComponent(team.id);
+        link.textContent = "View team";
+
+        row.append(details,link);
+        summary.appendChild(row);
+    });
+}
+
+
+// =====================================
+// 10. RENDER PLAYER COUNT
+// =====================================
+
+function renderPlayerCount() {
+
+    if (!dashboardData.playersLoaded) {
+        return;
+    }
+
+    let players = dashboardData.players;
+
+    if (currentProfile.role === "coach") {
+        players = players.filter(player =>
+            player.teamId === currentTeamId
+        );
+    }
+
+    document.getElementById("playerCount").textContent =
+        players.length;
+
+    renderTeamSummary();
+}
+
+
+// =====================================
+// 11. RENDER MATCH COUNTERS
+// =====================================
+
+function renderMatchCounters() {
+
+    if (!dashboardData.matchesLoaded) {
+        return;
+    }
+
+    const matches = dashboardData.matches;
+
+    const completedMatches = matches.filter(match => {
+
+        const status = String(match.status || "")
+            .trim()
+            .toLowerCase();
+
+        return status === "full time" &&
+            validScore(match.homeScore) &&
+            validScore(match.awayScore);
+    });
+
+    document.getElementById("fixtureCount").textContent =
+        matches.length;
+
+    document.getElementById("resultCount").textContent =
+        completedMatches.length;
+}
+
+
+// =====================================
+// 12. REAL-TIME FIREBASE LISTENERS
+// =====================================
+
+function stopDashboardListeners() {
+
+    if (unsubscribeTeams) {
+        unsubscribeTeams();
+        unsubscribeTeams = null;
+    }
+
+    if (unsubscribePlayers) {
+        unsubscribePlayers();
+        unsubscribePlayers = null;
+    }
+
+    if (unsubscribeMatches) {
+        unsubscribeMatches();
+        unsubscribeMatches = null;
+    }
+}
+
+
+function startDashboardListeners() {
+
+    stopDashboardListeners();
+
+    dashboardData = {
+        teams: [],
+        players: [],
+        matches: [],
+        teamsLoaded: false,
+        playersLoaded: false,
+        matchesLoaded: false
+    };
+
+    // TEAMS: names and team records update live.
+    unsubscribeTeams = db.collection("teams")
+        .onSnapshot(snapshot => {
+
+            dashboardData.teams = snapshot.docs.map(doc => ({
+                id: doc.id,
+                ...doc.data()
+            }));
+
+            dashboardData.teamsLoaded = true;
+
+            document.getElementById("teamCount").textContent =
+                dashboardData.teams.length;
+
+            renderTeamSummary();
+
+        }, error => {
+
+            console.error("Teams listener error:",error);
+
+            showStatus(
+                "Could not synchronise teams. Check Firestore team read permissions.",
+                "error"
+            );
+        });
+
+
+    // PLAYERS: active squad counts update live.
+    unsubscribePlayers = db.collection("players")
+        .where("status","==","active")
+        .onSnapshot(snapshot => {
+
+            dashboardData.players = snapshot.docs.map(doc => ({
+                id: doc.id,
+                ...doc.data()
+            }));
+
+            dashboardData.playersLoaded = true;
+
+            renderPlayerCount();
+
+        }, error => {
+
+            console.error("Players listener error:",error);
+
+            showStatus(
+                "Could not synchronise active players. Check Firestore player read permissions.",
+                "error"
+            );
+        });
+
+
+    // MATCHES: fixtures and completed results update live.
+    unsubscribeMatches = db.collection("matches")
+        .onSnapshot(snapshot => {
+
+            dashboardData.matches = snapshot.docs.map(doc => ({
+                id: doc.id,
+                ...doc.data()
+            }));
+
+            dashboardData.matchesLoaded = true;
+
+            renderMatchCounters();
+
+        }, error => {
+
+            console.error("Matches listener error:",error);
+
+            showStatus(
+                "Could not synchronise fixtures and results. Check Firestore match read permissions.",
+                "error"
+            );
+        });
+}
+
+
+// =====================================
+// 13. LOAD DASHBOARD
+// =====================================
+
+async function loadDashboard(user) {
+
+    try {
+
+        await verifyAccount(user);
+
+        configureDashboard();
+
+        showDashboard();
+        hideStatus();
+
+        startDashboardListeners();
+
+    } catch(error) {
+
+        console.error("Dashboard loading error:",error);
+
+        stopDashboardListeners();
+
+        showStatus(error.message,"error");
+
+        await auth.signOut();
+
+        window.location.replace("login.html");
+    }
+}
+
+
+// =====================================
+// 14. AUTHENTICATION STATE
+// =====================================
+
+auth.onAuthStateChanged(async user => {
+
+    if (!user) {
+
+        stopDashboardListeners();
+
+        window.location.replace("login.html");
+        return;
+    }
+
+    await loadDashboard(user);
+
+});
+
+</script>
+
+</body>
+</html>
+

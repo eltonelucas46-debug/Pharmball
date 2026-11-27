@@ -1,0 +1,1542 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08783e">
+<meta name="description" content="Official PHARMBALL match centre, fixtures and results.">
+<title>Match Details | PHARMBALL</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<style>
+:root {
+    --green:#08783e;
+    --green-dark:#07552e;
+    --green-light:#e9f7ee;
+    --green-soft:#f3faf5;
+    --white:#fff;
+    --background:#f5f8f5;
+    --text:#17251c;
+    --muted:#78857c;
+    --border:#e5ece6;
+    --shadow:0 5px 20px rgba(0,0,0,.045);
+    --red:#d93636;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--background);
+    color:var(--text);
+    padding-bottom:85px;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+button {
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.top-header {
+    background:white;
+    padding:15px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.brand-icon {
+    width:45px;
+    height:45px;
+    background:var(--green);
+    color:white;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    font-size:26px;
+    font-weight:900;
+}
+
+.brand h2 {
+    font-size:21px;
+    font-weight:900;
+    letter-spacing:-1px;
+    color:var(--green-dark);
+}
+
+.brand h2 span {
+    color:var(--green);
+}
+
+.brand small {
+    font-size:9px;
+    letter-spacing:2px;
+    color:var(--muted);
+    font-weight:bold;
+}
+
+.menu-button {
+    background:var(--green-light);
+    color:var(--green);
+    border:none;
+    border-radius:9px;
+    padding:10px 13px;
+    font-size:22px;
+    display:none;
+}
+
+.main-nav {
+    background:white;
+    padding:0 6%;
+    display:flex;
+    gap:30px;
+    border-bottom:1px solid var(--border);
+}
+
+.main-nav a {
+    padding:16px 2px;
+    font-size:13px;
+    font-weight:700;
+    color:var(--muted);
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color:var(--green);
+    border-bottom:3px solid var(--green);
+}
+
+.container {
+    max-width:1200px;
+    margin:auto;
+    padding:25px 6%;
+}
+
+.page-heading {
+    margin-bottom:22px;
+}
+
+.back-link {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:var(--green);
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:18px;
+}
+
+.page-heading h1 {
+    font-size:25px;
+    font-weight:900;
+    margin-bottom:7px;
+}
+
+.page-heading p {
+    font-size:12px;
+    color:var(--muted);
+}
+
+.match-hero {
+    background:linear-gradient(120deg,#07552e,#08783e,#159d56);
+    color:white;
+    padding:35px 25px;
+    border-radius:18px;
+    margin-bottom:25px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.match-hero::after {
+    content:"⚽";
+    position:absolute;
+    right:8%;
+    top:-30px;
+    font-size:150px;
+    opacity:.08;
+    transform:rotate(-20deg);
+}
+
+.competition-label {
+    text-align:center;
+    font-size:10px;
+    letter-spacing:3px;
+    font-weight:800;
+    color:#c2f3d2;
+    margin-bottom:15px;
+    position:relative;
+    z-index:1;
+}
+
+.match-status {
+    display:table;
+    margin:0 auto 25px;
+    padding:8px 15px;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:30px;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1px;
+    position:relative;
+    z-index:1;
+}
+
+.match-status.live {
+    background:#d93636;
+    border-color:#d93636;
+}
+
+.match-status.completed {
+    background:rgba(255,255,255,.2);
+}
+
+.match-status.cancelled {
+    background:#8b3030;
+}
+
+.scoreboard {
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:15px;
+    max-width:650px;
+    margin:auto;
+    position:relative;
+    z-index:1;
+}
+
+.score-team {
+    text-align:center;
+    min-width:0;
+}
+
+.score-team-logo {
+    width:75px;
+    height:75px;
+    margin:0 auto 12px;
+    background:white;
+    color:var(--green);
+    display:grid;
+    place-items:center;
+    border-radius:18px;
+    font-size:27px;
+    font-weight:900;
+}
+
+.score-team h2 {
+    font-size:16px;
+    font-weight:900;
+    overflow-wrap:anywhere;
+}
+
+.score-display {
+    font-size:39px;
+    font-weight:900;
+    letter-spacing:3px;
+    white-space:nowrap;
+}
+
+.score-display.upcoming {
+    font-size:23px;
+    letter-spacing:1px;
+}
+
+.match-meta-hero {
+    text-align:center;
+    margin-top:27px;
+    font-size:12px;
+    color:#e2f7e9;
+    line-height:1.8;
+    position:relative;
+    z-index:1;
+}
+
+.match-meta-hero strong {
+    color:white;
+}
+
+.quick-info {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+    margin-bottom:25px;
+}
+
+.quick-info-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:17px;
+    box-shadow:var(--shadow);
+}
+
+.quick-info-card span {
+    display:block;
+    font-size:19px;
+    margin-bottom:9px;
+}
+
+.quick-info-card small {
+    color:var(--muted);
+    font-size:10px;
+    display:block;
+    margin-bottom:6px;
+}
+
+.quick-info-card strong {
+    font-size:13px;
+    overflow-wrap:anywhere;
+}
+
+.match-tabs {
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    margin-bottom:20px;
+    padding-bottom:5px;
+}
+
+.match-tab {
+    background:white;
+    color:var(--muted);
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:12px 18px;
+    font-size:11px;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.match-tab:hover,
+.match-tab.active {
+    background:var(--green);
+    color:white;
+    border-color:var(--green);
+}
+
+.content-section {
+    margin-bottom:25px;
+}
+
+.content-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px;
+    box-shadow:var(--shadow);
+}
+
+.section-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.section-heading h2 {
+    font-size:17px;
+    font-weight:900;
+}
+
+.section-heading small {
+    font-size:10px;
+    color:var(--muted);
+}
+
+.info-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+}
+
+.info-item {
+    background:var(--green-soft);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:15px;
+}
+
+.info-item small {
+    display:block;
+    font-size:10px;
+    color:var(--muted);
+    margin-bottom:7px;
+}
+
+.info-item strong {
+    font-size:13px;
+    overflow-wrap:anywhere;
+}
+
+.event-list {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.event-item {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:14px;
+    border-radius:10px;
+    background:var(--green-soft);
+    border:1px solid var(--border);
+}
+
+.event-minute {
+    color:var(--green);
+    font-size:12px;
+    font-weight:900;
+    min-width:35px;
+}
+
+.event-icon {
+    font-size:20px;
+}
+
+.event-details {
+    flex:1;
+    min-width:0;
+}
+
+.event-details strong {
+    display:block;
+    font-size:12px;
+    margin-bottom:4px;
+}
+
+.event-details small {
+    font-size:10px;
+    color:var(--muted);
+}
+
+.lineup-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.lineup-team {
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.lineup-team-header {
+    background:var(--green-light);
+    color:var(--green-dark);
+    padding:15px;
+    font-size:13px;
+    font-weight:900;
+}
+
+.lineup-player {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:13px 14px;
+    border-bottom:1px solid var(--border);
+    font-size:12px;
+}
+
+.lineup-player:last-child {
+    border-bottom:none;
+}
+
+.player-name {
+    font-weight:700;
+}
+
+.player-number {
+    color:var(--green);
+    font-weight:900;
+    margin-right:9px;
+}
+
+.player-position {
+    color:var(--muted);
+    font-size:10px;
+}
+
+.officials-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.official-card {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px;
+    border:1px solid var(--border);
+    background:var(--green-soft);
+    border-radius:10px;
+}
+
+.official-icon {
+    width:40px;
+    height:40px;
+    background:var(--green-light);
+    color:var(--green);
+    display:grid;
+    place-items:center;
+    border-radius:10px;
+    font-size:18px;
+    flex-shrink:0;
+}
+
+.official-card strong {
+    display:block;
+    font-size:12px;
+    margin-bottom:5px;
+}
+
+.official-card small {
+    font-size:10px;
+    color:var(--muted);
+}
+
+.empty-state {
+    background:var(--green-soft);
+    border:1px dashed #cbd9ce;
+    border-radius:12px;
+    padding:35px 15px;
+    text-align:center;
+    color:var(--muted);
+}
+
+.empty-icon {
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.empty-state h3 {
+    font-size:14px;
+    color:var(--text);
+    margin-bottom:7px;
+}
+
+.empty-state p {
+    font-size:11px;
+    line-height:1.7;
+}
+
+.note-box {
+    background:var(--green-soft);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:15px;
+    font-size:12px;
+    line-height:1.7;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.primary-button {
+    display:inline-block;
+    background:var(--green);
+    color:white;
+    border:none;
+    border-radius:9px;
+    padding:12px 18px;
+    font-size:11px;
+    font-weight:900;
+    margin-top:17px;
+}
+
+.primary-button:hover {
+    background:var(--green-dark);
+}
+
+.footer {
+    background:#07552e;
+    color:white;
+    text-align:center;
+    padding:35px 15px 25px;
+}
+
+.footer h3 {
+    font-size:22px;
+    margin-bottom:9px;
+    font-weight:900;
+}
+
+.footer p {
+    font-size:12px;
+    color:#c7e8d2;
+    margin-bottom:17px;
+}
+
+.footer small {
+    color:#b5d5bf;
+    font-size:10px;
+}
+
+.bottom-nav {
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:white;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-around;
+    padding:10px 4px;
+    z-index:200;
+}
+
+.bottom-nav a {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+    color:var(--muted);
+    font-size:10px;
+    font-weight:700;
+}
+
+.bottom-nav a span:first-child {
+    font-size:19px;
+}
+
+.bottom-nav a.active {
+    color:var(--green);
+}
+
+.hidden {
+    display:none!important;
+}
+
+.error-page {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:40px 20px;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
+.error-page h2 {
+    font-size:19px;
+    margin-bottom:10px;
+}
+
+.error-page p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+
+.loading-page {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:45px 20px;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
+.loading-page h2 {
+    font-size:17px;
+    color:var(--green-dark);
+    margin-bottom:8px;
+}
+
+.loading-page p {
+    font-size:12px;
+    color:var(--muted);
+}
+
+.spinner {
+    width:35px;
+    height:35px;
+    border:4px solid var(--green-light);
+    border-top-color:var(--green);
+    border-radius:50%;
+    margin:0 auto 15px;
+    animation:spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to {transform:rotate(360deg);}
+}
+
+.hidden {
+    display:none!important;
+}
+
+@media(max-width:750px) {
+    .top-header {
+        padding:12px 5%;
+    }
+
+    .menu-button {
+        display:block;
+    }
+
+    .main-nav {
+        display:none;
+        flex-direction:column;
+        gap:0;
+        padding:10px 5%;
+    }
+
+    .main-nav.show {
+        display:flex;
+    }
+
+    .main-nav a {
+        padding:13px 5px;
+        border-bottom:1px solid var(--border);
+    }
+
+    .main-nav a.active {
+        border-bottom:1px solid var(--border);
+        color:var(--green);
+    }
+
+    .container {
+        padding:20px 4%;
+    }
+
+    .match-hero {
+        padding:27px 14px;
+    }
+
+    .score-team-logo {
+        width:57px;
+        height:57px;
+        font-size:21px;
+    }
+
+    .score-team h2 {
+        font-size:12px;
+    }
+
+    .score-display {
+        font-size:30px;
+    }
+
+    .score-display.upcoming {
+        font-size:18px;
+    }
+
+    .match-meta-hero {
+        font-size:11px;
+    }
+
+    .content-card {
+        padding:16px 13px;
+    }
+
+    .lineup-grid,
+    .officials-grid {
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:360px) {
+    .brand h2 {
+        font-size:18px;
+    }
+
+    .score-display {
+        font-size:25px;
+    }
+
+    .score-team h2 {
+        font-size:11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-header">
+    <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+            <h2>PHARM<span>BALL</span></h2>
+            <small>FOOTBALL LEAGUE</small>
+        </div>
+    </div>
+
+    <button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+</header>
+
+<nav class="main-nav" id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="matches.html" class="active">Matches</a>
+    <a href="standings.html">Standings</a>
+    <a href="teams.html">Teams</a>
+    <a href="players.html">Players</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="news.html">News</a>
+</nav>
+
+<main class="container">
+
+    <section id="loadingPage" class="loading-page">
+        <div class="spinner"></div>
+        <h2>Loading Match Centre</h2>
+        <p>Retrieving match information from PHARMBALL...</p>
+    </section>
+
+    <section id="matchPage" class="hidden">
+
+        <section class="page-heading">
+            <a href="matches.html" class="back-link">← Back to Matches</a>
+            <h1>Match Centre</h1>
+            <p>Complete match information, results and team performance.</p>
+        </section>
+
+        <section class="match-hero">
+            <div class="competition-label">PHARMBALL FOOTBALL LEAGUE</div>
+
+            <div class="match-status" id="matchStatus">UPCOMING</div>
+
+            <div class="scoreboard">
+                <div class="score-team">
+                    <div class="score-team-logo" id="homeLogo">A</div>
+                    <h2 id="homeTeam">HOME TEAM</h2>
+                </div>
+
+                <div class="score-display upcoming" id="scoreDisplay">VS</div>
+
+                <div class="score-team">
+                    <div class="score-team-logo" id="awayLogo">B</div>
+                    <h2 id="awayTeam">AWAY TEAM</h2>
+                </div>
+            </div>
+
+            <div class="match-meta-hero" id="heroMatchMeta">
+                Match information loading...
+            </div>
+        </section>
+
+        <section class="quick-info">
+            <div class="quick-info-card">
+                <span>📅</span>
+                <small>MATCH DATE</small>
+                <strong id="quickDate">Not available</strong>
+            </div>
+
+            <div class="quick-info-card">
+                <span>⏰</span>
+                <small>KICKOFF TIME</small>
+                <strong id="quickTime">To be confirmed</strong>
+            </div>
+
+            <div class="quick-info-card">
+                <span>📍</span>
+                <small>VENUE</small>
+                <strong id="quickVenue">To be confirmed</strong>
+            </div>
+
+            <div class="quick-info-card">
+                <span>🏆</span>
+                <small>COMPETITION</small>
+                <strong>PHARMBALL League</strong>
+            </div>
+        </section>
+
+        <div class="match-tabs">
+            <button class="match-tab active" data-tab="overview">Overview</button>
+            <button class="match-tab" data-tab="events">Match Events</button>
+            <button class="match-tab" data-tab="lineups">Lineups</button>
+            <button class="match-tab" data-tab="officials">Officials</button>
+        </div>
+
+        <section class="tab-content" id="overview">
+            <div class="content-section">
+                <div class="content-card">
+                    <div class="section-heading">
+                        <h2>Match Information</h2>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <small>Home Team</small>
+                            <strong id="infoHome">Not available</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <small>Away Team</small>
+                            <strong id="infoAway">Not available</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <small>Match Date</small>
+                            <strong id="infoDate">Not available</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <small>Kickoff Time</small>
+                            <strong id="infoTime">To be confirmed</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <small>Venue</small>
+                            <strong id="infoVenue">To be confirmed</strong>
+                        </div>
+
+                        <div class="info-item">
+                            <small>Match Status</small>
+                            <strong id="infoStatus">Upcoming</strong>
+                        </div>
+                    </div>
+
+                    <div id="matchNotesSection" class="hidden" style="margin-top:18px;">
+                        <div class="section-heading">
+                            <h2>Match Notes</h2>
+                        </div>
+                        <div id="matchNotes" class="note-box"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content hidden" id="events">
+            <div class="content-section">
+                <div class="content-card">
+                    <div class="section-heading">
+                        <h2>Match Events</h2>
+                        <small>Match Timeline</small>
+                    </div>
+
+                    <div id="eventList" class="empty-state">
+                        <div class="empty-icon">⚽</div>
+                        <h3>No Match Events</h3>
+                        <p>Events will appear here once recorded.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content hidden" id="lineups">
+            <div class="content-section">
+                <div class="content-card">
+                    <div class="section-heading">
+                        <h2>Starting Lineups</h2>
+                        <small>Team Squads</small>
+                    </div>
+
+                    <div id="lineupContainer" class="empty-state">
+                        <div class="empty-icon">👥</div>
+                        <h3>Lineups Not Available</h3>
+                        <p>Starting players and substitutes will appear here once submitted.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content hidden" id="officials">
+            <div class="content-section">
+                <div class="content-card">
+                    <div class="section-heading">
+                        <h2>Match Officials</h2>
+                    </div>
+
+                    <div id="officialsContainer" class="empty-state">
+                        <div class="empty-icon">🧑‍⚖️</div>
+                        <h3>Officials Not Assigned</h3>
+                        <p>Match officials will appear here once assigned.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </section>
+
+    <section class="error-page hidden" id="notFound">
+        <div class="empty-icon">⚽</div>
+        <h2 id="errorHeading">Match Not Found</h2>
+        <p id="errorMessage">
+            The requested match could not be found.
+        </p>
+        <a href="matches.html" class="primary-button">View All Matches</a>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <h3>PHARMBALL</h3>
+    <p>United by Football. Driven by Passion.</p>
+    <small>© 2026 PHARMBALL Football League. All rights reserved.</small>
+</footer>
+
+<nav class="bottom-nav">
+    <a href="index.html"><span>⌂</span>Home</a>
+    <a href="matches.html" class="active"><span>▦</span>Matches</a>
+    <a href="standings.html"><span>🏆</span>Table</a>
+    <a href="teams.html"><span>♟</span>Teams</a>
+    <a href="login.html"><span>⚙</span>Admin</a>
+</nav>
+
+<script>
+/* =================================
+   MOBILE NAVIGATION
+================================= */
+
+const menuButton = document.getElementById("menuButton");
+const mainNav = document.getElementById("mainNav");
+
+menuButton.addEventListener("click", function() {
+    mainNav.classList.toggle("show");
+    menuButton.textContent =
+        mainNav.classList.contains("show") ? "✕" : "☰";
+});
+
+
+/* =================================
+   FIREBASE CONFIGURATION
+================================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCO_B5VI3r2hRZEK87BV20hsCHYL3nPVaE",
+    authDomain: "pharmball.firebaseapp.com",
+    projectId: "pharmball",
+    storageBucket: "pharmball.firebasestorage.app",
+    messagingSenderId: "569919975229",
+    appId: "1:569919975229:web:b6f453cbe6512ef9129f54",
+    measurementId: "G-Q68QTWSLSJ"
+};
+
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+
+const db = firebase.firestore();
+
+
+/* =================================
+   MATCH IDENTIFICATION
+================================= */
+
+const params = new URLSearchParams(window.location.search);
+const matchId = params.get("id");
+
+let unsubscribeMatch = null;
+let unsubscribeHomeTeam = null;
+let unsubscribeAwayTeam = null;
+
+let currentMatch = null;
+let currentHomeName = "Home Team";
+let currentAwayName = "Away Team";
+
+
+/* =================================
+   GENERAL HELPERS
+================================= */
+
+function setText(id, value) {
+    document.getElementById(id).textContent = value;
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+function showError(heading, message) {
+    document.getElementById("loadingPage").classList.add("hidden");
+    document.getElementById("matchPage").classList.add("hidden");
+    document.getElementById("notFound").classList.remove("hidden");
+
+    setText("errorHeading", heading);
+    setText("errorMessage", message);
+}
+
+function showMatchPage() {
+    document.getElementById("loadingPage").classList.add("hidden");
+    document.getElementById("notFound").classList.add("hidden");
+    document.getElementById("matchPage").classList.remove("hidden");
+}
+
+
+/* =================================
+   DATE FORMATTING
+================================= */
+
+function formatDate(value) {
+    if (!value) return "Not available";
+
+    let date;
+
+    // Parse YYYY-MM-DD as a local calendar date.
+    if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        const parts = value.split("-").map(Number);
+        date = new Date(parts[0], parts[1] - 1, parts[2]);
+    } else if (value && typeof value.toDate === "function") {
+        date = value.toDate();
+    } else if (value instanceof Date) {
+        date = value;
+    } else {
+        date = new Date(value);
+    }
+
+    if (Number.isNaN(date.getTime())) {
+        return String(value);
+    }
+
+    return date.toLocaleDateString("en-KE", {
+        weekday:"long",
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+    });
+}
+
+
+/* =================================
+   STATUS FORMATTING
+================================= */
+
+function formatStatus(status) {
+    const value = String(status || "upcoming").toLowerCase();
+
+    const labels = {
+        upcoming:"Upcoming",
+        live:"Live",
+        finished:"Full Time",
+        completed:"Full Time",
+        postponed:"Postponed",
+        cancelled:"Cancelled",
+        canceled:"Cancelled"
+    };
+
+    return labels[value] || value.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+}
+
+
+/* =================================
+   TEAM INFORMATION LISTENERS
+================================= */
+
+function listenToTeams(homeTeamId, awayTeamId) {
+
+    if (unsubscribeHomeTeam) unsubscribeHomeTeam();
+    if (unsubscribeAwayTeam) unsubscribeAwayTeam();
+
+    currentHomeName = "Home Team";
+    currentAwayName = "Away Team";
+
+    if (homeTeamId) {
+        unsubscribeHomeTeam = db.collection("teams")
+            .doc(homeTeamId)
+            .onSnapshot(doc => {
+                if (doc.exists) {
+                    currentHomeName = doc.data().name || "Home Team";
+                } else {
+                    currentHomeName = "Home Team";
+                }
+                if (currentMatch) renderMatch(currentMatch);
+            }, error => {
+                console.error("Home team loading error:", error);
+                if (currentMatch) renderMatch(currentMatch);
+            });
+    }
+
+    if (awayTeamId) {
+        unsubscribeAwayTeam = db.collection("teams")
+            .doc(awayTeamId)
+            .onSnapshot(doc => {
+                if (doc.exists) {
+                    currentAwayName = doc.data().name || "Away Team";
+                } else {
+                    currentAwayName = "Away Team";
+                }
+                if (currentMatch) renderMatch(currentMatch);
+            }, error => {
+                console.error("Away team loading error:", error);
+                if (currentMatch) renderMatch(currentMatch);
+            });
+    }
+}
+
+
+/* =================================
+   SCORE VALIDATION
+================================= */
+
+function hasValidScore(match) {
+    return match.homeScore !== null &&
+        match.homeScore !== undefined &&
+        match.awayScore !== null &&
+        match.awayScore !== undefined &&
+        match.homeScore !== "" &&
+        match.awayScore !== "" &&
+        Number.isFinite(Number(match.homeScore)) &&
+        Number.isFinite(Number(match.awayScore));
+}
+
+
+/* =================================
+   MAIN MATCH RENDERING
+================================= */
+
+function renderMatch(match) {
+
+    const home = currentHomeName;
+    const away = currentAwayName;
+
+    const status = String(match.status || "upcoming").toLowerCase();
+    const statusLabel = formatStatus(status);
+    const date = formatDate(match.date);
+    const kickoff = match.kickoffTime || "To be confirmed";
+    const venue = match.venue || "To be confirmed";
+
+    document.title = home + " vs " + away + " | PHARMBALL";
+
+    // Team names and emblems
+    setText("homeTeam", home);
+    setText("awayTeam", away);
+    setText("homeLogo", home.substring(0, 1).toUpperCase());
+    setText("awayLogo", away.substring(0, 1).toUpperCase());
+
+    // Status
+    const statusElement = document.getElementById("matchStatus");
+    statusElement.textContent = statusLabel.toUpperCase();
+    statusElement.className = "match-status";
+
+    if (status === "live") {
+        statusElement.classList.add("live");
+    }
+
+    if (["finished", "completed"].includes(status)) {
+        statusElement.classList.add("completed");
+    }
+
+    if (["cancelled", "canceled"].includes(status)) {
+        statusElement.classList.add("cancelled");
+    }
+
+    // Scoreboard
+    const scoreDisplay = document.getElementById("scoreDisplay");
+
+    if (hasValidScore(match)) {
+        scoreDisplay.textContent =
+            Number(match.homeScore) + " - " + Number(match.awayScore);
+        scoreDisplay.classList.remove("upcoming");
+    } else {
+        scoreDisplay.textContent = "VS";
+        scoreDisplay.classList.add("upcoming");
+    }
+
+    // Hero match information
+    const heroMeta = document.getElementById("heroMatchMeta");
+    heroMeta.textContent = "";
+
+    const dateStrong = document.createElement("strong");
+    dateStrong.textContent = date;
+
+    const timeLine = document.createElement("div");
+    timeLine.textContent = kickoff;
+
+    heroMeta.append(dateStrong, timeLine);
+
+    // Quick information
+    setText("quickDate", date);
+    setText("quickTime", kickoff);
+    setText("quickVenue", venue);
+
+    // Match information
+    setText("infoHome", home);
+    setText("infoAway", away);
+    setText("infoDate", date);
+    setText("infoTime", kickoff);
+    setText("infoVenue", venue);
+    setText("infoStatus", statusLabel);
+
+    // Match notes
+    const notesSection = document.getElementById("matchNotesSection");
+
+    if (match.notes && String(match.notes).trim()) {
+        notesSection.classList.remove("hidden");
+        setText("matchNotes", match.notes);
+    } else {
+        notesSection.classList.add("hidden");
+        setText("matchNotes", "");
+    }
+
+    // Optional details, only displayed if they exist.
+    renderEvents(Array.isArray(match.events) ? match.events : []);
+    renderLineups(match.lineups || {});
+    renderOfficials(match.officials || {});
+
+    showMatchPage();
+}
+
+
+/* =================================
+   MATCH EVENTS
+================================= */
+
+function renderEvents(events) {
+
+    const container = document.getElementById("eventList");
+
+    if (!events.length) {
+        container.className = "empty-state";
+        container.innerHTML = `
+            <div class="empty-icon">⚽</div>
+            <h3>No Match Events</h3>
+            <p>Goals, cards and substitutions will appear here once recorded.</p>
+        `;
+        return;
+    }
+
+    container.className = "event-list";
+
+    const icons = {
+        goal:"⚽",
+        yellow:"🟨",
+        red:"🟥",
+        substitution:"🔄",
+        own_goal:"⚽",
+        penalty:"⚽"
+    };
+
+    const sortedEvents = [...events].sort((a, b) =>
+        Number(a.minute || 0) - Number(b.minute || 0)
+    );
+
+    container.innerHTML = sortedEvents.map(event => `
+        <div class="event-item">
+            <div class="event-minute">${escapeHTML(event.minute ?? "-")}'</div>
+            <div class="event-icon">${icons[event.type] || "📌"}</div>
+            <div class="event-details">
+                <strong>${escapeHTML(event.description || event.type || "Match Event")}</strong>
+                <small>${escapeHTML(event.team || "")}</small>
+            </div>
+        </div>
+    `).join("");
+}
+
+
+/* =================================
+   TEAM LINEUPS
+================================= */
+
+function renderLineups(lineups) {
+
+    const container = document.getElementById("lineupContainer");
+
+    const home = Array.isArray(lineups.home) ? lineups.home : [];
+    const away = Array.isArray(lineups.away) ? lineups.away : [];
+
+    if (!home.length && !away.length) {
+        container.className = "empty-state";
+        container.innerHTML = `
+            <div class="empty-icon">👥</div>
+            <h3>Lineups Not Available</h3>
+            <p>Starting players and substitutes will appear here once submitted.</p>
+        `;
+        return;
+    }
+
+    function createLineup(title, players) {
+        if (!players.length) {
+            return `
+                <div class="lineup-team">
+                    <div class="lineup-team-header">${escapeHTML(title)}</div>
+                    <div class="empty-state">Lineup not submitted.</div>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="lineup-team">
+                <div class="lineup-team-header">${escapeHTML(title)}</div>
+                ${players.map(player => `
+                    <div class="lineup-player">
+                        <span class="player-name">
+                            <span class="player-number">${escapeHTML(player.number ?? "")}</span>
+                            ${escapeHTML(player.name || "Player")}
+                        </span>
+                        <span class="player-position">${escapeHTML(player.position || "")}</span>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+    }
+
+    container.className = "lineup-grid";
+    container.innerHTML =
+        createLineup(currentHomeName, home) +
+        createLineup(currentAwayName, away);
+}
+
+
+/* =================================
+   MATCH OFFICIALS
+================================= */
+
+function renderOfficials(officials) {
+
+    const container = document.getElementById("officialsContainer");
+
+    const roles = {
+        referee:"Main Referee",
+        assistant1:"Assistant Referee 1",
+        assistant2:"Assistant Referee 2",
+        fourthOfficial:"Fourth Official"
+    };
+
+    const entries = Object.entries(roles).filter(([key]) =>
+        officials[key] && String(officials[key]).trim()
+    );
+
+    if (!entries.length) {
+        container.className = "empty-state";
+        container.innerHTML = `
+            <div class="empty-icon">🧑‍⚖️</div>
+            <h3>Officials Not Assigned</h3>
+            <p>Match officials will appear here once assigned.</p>
+        `;
+        return;
+    }
+
+    container.className = "officials-grid";
+
+    container.innerHTML = entries.map(([key, role]) => `
+        <div class="official-card">
+            <div class="official-icon">🧑‍⚖️</div>
+            <div>
+                <strong>${escapeHTML(officials[key])}</strong>
+                <small>${escapeHTML(role)}</small>
+            </div>
+        </div>
+    `).join("");
+}
+
+
+/* =================================
+   TAB NAVIGATION
+================================= */
+
+const tabButtons = document.querySelectorAll(".match-tab");
+const tabSections = document.querySelectorAll(".tab-content");
+
+tabButtons.forEach(button => {
+    button.addEventListener("click", function() {
+
+        const target = this.dataset.tab;
+
+        tabButtons.forEach(btn => btn.classList.remove("active"));
+        tabSections.forEach(section => section.classList.add("hidden"));
+
+        this.classList.add("active");
+        document.getElementById(target).classList.remove("hidden");
+    });
+});
+
+
+/* =================================
+   FIRESTORE MATCH LISTENER
+================================= */
+
+function loadMatch() {
+
+    if (!matchId) {
+        showError(
+            "Match ID Missing",
+            "No match ID was provided. Open a match from the Matches page."
+        );
+        return;
+    }
+
+    unsubscribeMatch = db.collection("matches")
+        .doc(matchId)
+        .onSnapshot(doc => {
+
+            if (!doc.exists) {
+                showError(
+                    "Match Not Found",
+                    "This match does not exist or may have been removed."
+                );
+                return;
+            }
+
+            const match = doc.data();
+
+            currentMatch = match;
+
+            // Retrieve the team names using the fixture's actual team IDs.
+            listenToTeams(match.homeTeamId, match.awayTeamId);
+
+            // Render using the current team names.
+            renderMatch(match);
+
+        }, error => {
+
+            console.error("Match loading error:", error);
+
+            showError(
+                "Unable to Load Match",
+                "There was a problem retrieving this match. Check your internet connection and Firestore permissions. " +
+                error.message
+            );
+
+        });
+}
+
+
+/* =================================
+   CLEANUP
+================================= */
+
+window.addEventListener("beforeunload", function() {
+
+    if (unsubscribeMatch) unsubscribeMatch();
+    if (unsubscribeHomeTeam) unsubscribeHomeTeam();
+    if (unsubscribeAwayTeam) unsubscribeAwayTeam();
+
+});
+
+
+/* =================================
+   INITIALIZATION
+================================= */
+
+loadMatch();
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,923 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08783e">
+<meta name="description" content="Official PHARMBALL player profile.">
+<title>Player Profile | PHARMBALL</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<style>
+:root {
+    --green:#08783e;
+    --dark-green:#07552e;
+    --green-light:#e9f7ee;
+    --green-soft:#f3faf5;
+    --white:#fff;
+    --background:#f5f8f5;
+    --text:#17251c;
+    --muted:#78857c;
+    --border:#e5ece6;
+    --gold:#e6b83f;
+    --shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--background);
+    color:var(--text);
+    padding-bottom:75px;
+}
+
+a {
+    text-decoration:none;
+    color:inherit;
+}
+
+.top-header {
+    background:var(--white);
+    padding:15px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.brand-icon {
+    width:43px;
+    height:43px;
+    background:var(--green);
+    color:white;
+    border-radius:10px;
+    display:grid;
+    place-items:center;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.brand h2 {
+    font-size:21px;
+    letter-spacing:.5px;
+    color:var(--dark-green);
+}
+
+.brand h2 span {
+    color:var(--green);
+}
+
+.brand small {
+    display:block;
+    font-size:9px;
+    letter-spacing:2px;
+    color:var(--muted);
+    margin-top:3px;
+}
+
+.menu-button {
+    display:none;
+    background:var(--green-light);
+    border:none;
+    color:var(--green);
+    font-size:23px;
+    padding:7px 12px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+.main-nav {
+    background:var(--white);
+    padding:0 6%;
+    display:flex;
+    gap:30px;
+    border-bottom:1px solid var(--border);
+}
+
+.main-nav a {
+    padding:15px 0;
+    color:var(--muted);
+    font-size:14px;
+    font-weight:600;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color:var(--green);
+    border-bottom:3px solid var(--green);
+}
+
+.container {
+    max-width:1100px;
+    margin:auto;
+    padding:30px 25px;
+}
+
+.back-link {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:var(--green);
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:22px;
+}
+
+.back-link:hover {
+    color:var(--dark-green);
+}
+
+.profile-card {
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:28px;
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    gap:25px;
+    margin-bottom:23px;
+}
+
+.profile-avatar {
+    width:115px;
+    height:115px;
+    min-width:115px;
+    border-radius:50%;
+    background:var(--green-light);
+    color:var(--green);
+    display:grid;
+    place-items:center;
+    font-size:39px;
+    font-weight:bold;
+    border:5px solid #f5faf6;
+}
+
+.profile-info {
+    flex:1;
+    min-width:0;
+}
+
+.profile-info .eyebrow {
+    color:var(--green);
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+    margin-bottom:9px;
+}
+
+.profile-info h1 {
+    font-size:30px;
+    color:var(--dark-green);
+    margin-bottom:9px;
+    overflow-wrap:anywhere;
+}
+
+.profile-info p {
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:13px;
+}
+
+.team-badge {
+    display:inline-block;
+    background:var(--green-light);
+    color:var(--green);
+    padding:8px 13px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.profile-status {
+    align-self:flex-start;
+    background:var(--green-light);
+    color:var(--green);
+    padding:8px 12px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.section-title {
+    color:var(--dark-green);
+    font-size:19px;
+    margin-bottom:15px;
+}
+
+.details-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.detail-card {
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:19px;
+    box-shadow:var(--shadow);
+}
+
+.detail-card p {
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:9px;
+}
+
+.detail-card h3 {
+    font-size:20px;
+    color:var(--dark-green);
+}
+
+.statistics-section,
+.information-section {
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:23px;
+    box-shadow:var(--shadow);
+    margin-bottom:23px;
+}
+
+.statistics-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:13px;
+}
+
+.stat-box {
+    text-align:center;
+    background:var(--green-soft);
+    padding:20px 10px;
+    border-radius:9px;
+}
+
+.stat-box h2 {
+    color:var(--green);
+    font-size:27px;
+    margin-bottom:7px;
+}
+
+.stat-box p {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.information-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.information-item {
+    border-bottom:1px solid var(--border);
+    padding:12px 0;
+}
+
+.information-item span {
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:6px;
+}
+
+.information-item strong {
+    color:var(--text);
+    font-size:14px;
+}
+
+.team-action {
+    margin-top:20px;
+}
+
+.primary-button {
+    display:inline-block;
+    background:var(--green);
+    color:white;
+    padding:12px 19px;
+    border-radius:7px;
+    font-size:13px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.primary-button:hover {
+    background:var(--dark-green);
+}
+
+.notice {
+    background:var(--green-soft);
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:15px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+    margin-top:15px;
+}
+
+.not-found {
+    display:none;
+    text-align:center;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:55px 20px;
+    box-shadow:var(--shadow);
+}
+
+.not-found .icon {
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.not-found h2 {
+    color:var(--dark-green);
+    margin-bottom:9px;
+}
+
+.not-found p {
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+.footer {
+    background:#073d23;
+    color:white;
+    text-align:center;
+    padding:30px 15px;
+    margin-top:35px;
+}
+
+.footer h3 {
+    letter-spacing:2px;
+    margin-bottom:8px;
+}
+
+.footer p {
+    color:#c5d9cc;
+    font-size:13px;
+    margin-bottom:13px;
+}
+
+.footer small {
+    color:#a9c1b1;
+    font-size:11px;
+}
+
+.bottom-nav {
+    display:none;
+}
+
+@media(max-width:750px) {
+    .top-header {
+        padding:12px 5%;
+    }
+
+    .menu-button {
+        display:block;
+    }
+
+    .main-nav {
+        display:none;
+        flex-direction:column;
+        gap:0;
+        padding:5px 5%;
+    }
+
+    .main-nav.show {
+        display:flex;
+    }
+
+    .main-nav a {
+        padding:13px 0;
+        border-bottom:1px solid var(--border);
+    }
+
+    .main-nav a.active {
+        border-bottom:1px solid var(--border);
+        color:var(--green);
+    }
+
+    .container {
+        padding:23px 16px;
+    }
+
+    .details-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .statistics-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .bottom-nav {
+        display:flex;
+        position:fixed;
+        bottom:0;
+        left:0;
+        width:100%;
+        background:white;
+        border-top:1px solid var(--border);
+        justify-content:space-around;
+        padding:9px 3px;
+        z-index:100;
+    }
+
+    .bottom-nav a {
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:3px;
+        font-size:10px;
+        color:var(--muted);
+    }
+
+    .bottom-nav a span {
+        font-size:19px;
+    }
+
+    .bottom-nav a.active {
+        color:var(--green);
+        font-weight:bold;
+    }
+}
+
+@media(max-width:480px) {
+    .profile-card {
+        padding:19px;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .profile-avatar {
+        width:90px;
+        height:90px;
+        min-width:90px;
+        font-size:30px;
+    }
+
+    .profile-info h1 {
+        font-size:24px;
+    }
+
+    .profile-status {
+        align-self:flex-start;
+    }
+
+    .details-grid {
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .detail-card {
+        padding:14px;
+    }
+
+    .detail-card h3 {
+        font-size:17px;
+    }
+
+    .statistics-section,
+    .information-section {
+        padding:17px;
+    }
+
+    .information-grid {
+        grid-template-columns:1fr;
+        gap:5px;
+    }
+}
+
+@media(max-width:360px) {
+    .brand h2 {
+        font-size:18px;
+    }
+
+    .profile-info h1 {
+        font-size:21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-header">
+    <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+            <h2>PHARM<span>BALL</span></h2>
+            <small>FOOTBALL LEAGUE</small>
+        </div>
+    </div>
+
+    <button class="menu-button" id="menuButton"
+        aria-label="Toggle navigation">☰</button>
+</header>
+
+<nav class="main-nav" id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="matches.html">Matches</a>
+    <a href="standings.html">Standings</a>
+    <a href="teams.html">Teams</a>
+    <a href="players.html" class="active">Players</a>
+    <a href="statistics.html">Statistics</a>
+    <a href="news.html">News</a>
+</nav>
+
+<main class="container">
+
+    <a href="players.html" class="back-link">
+        ← Back to Players
+    </a>
+
+    <div id="loadingMessage" class="notice">
+        Loading player profile from PHARMBALL database...
+    </div>
+
+    <div id="profileContent" style="display:none;">
+
+        <section class="profile-card">
+
+            <div class="profile-avatar" id="playerAvatar">--</div>
+
+            <div class="profile-info">
+                <div class="eyebrow">PHARMBALL PLAYER PROFILE</div>
+
+                <h1 id="playerName">Loading...</h1>
+
+                <p id="playerDescription">
+                    Registered PHARMBALL player
+                </p>
+
+                <span class="team-badge" id="playerTeam">Team</span>
+            </div>
+
+            <div class="profile-status" id="profileStatus">
+                ACTIVE
+            </div>
+
+        </section>
+
+        <h2 class="section-title">Player Information</h2>
+
+        <section class="details-grid">
+
+            <div class="detail-card">
+                <p>Shirt Number</p>
+                <h3 id="shirtNumber">Not assigned</h3>
+            </div>
+
+            <div class="detail-card">
+                <p>Playing Position</p>
+                <h3 id="playerPosition">Not assigned</h3>
+            </div>
+
+            <div class="detail-card">
+                <p>Team</p>
+                <h3 id="teamName">-</h3>
+            </div>
+
+        </section>
+
+        <section class="statistics-section">
+
+            <h2 class="section-title">Performance Statistics</h2>
+
+            <div class="statistics-grid">
+
+                <div class="stat-box">
+                    <h2 id="appearances">0</h2>
+                    <p>Appearances</p>
+                </div>
+
+                <div class="stat-box">
+                    <h2 id="goals">0</h2>
+                    <p>Goals</p>
+                </div>
+
+                <div class="stat-box">
+                    <h2 id="assists">0</h2>
+                    <p>Assists</p>
+                </div>
+
+                <div class="stat-box">
+                    <h2 id="cards">0</h2>
+                    <p>Cards</p>
+                </div>
+
+            </div>
+
+            <div class="notice">
+                Player performance statistics will be updated as official
+                match records become available.
+            </div>
+
+        </section>
+
+        <section class="information-section">
+
+            <h2 class="section-title">Profile Details</h2>
+
+            <div class="information-grid">
+
+                <div class="information-item">
+                    <span>Player ID</span>
+                    <strong id="playerId">-</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Registered Team</span>
+                    <strong id="registeredTeam">-</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Season</span>
+                    <strong>2026/2027</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Registration Status</span>
+                    <strong id="registrationStatus">Active</strong>
+                </div>
+
+            </div>
+
+            <div class="team-action">
+                <a href="teams.html" id="teamProfileLink"
+                    class="primary-button">
+                    View Team Profile →
+                </a>
+            </div>
+
+        </section>
+
+    </div>
+
+    <section class="not-found" id="notFound">
+
+        <div class="icon">⚽</div>
+
+        <h2 id="notFoundTitle">Player Not Found</h2>
+
+        <p id="notFoundMessage">
+            This player profile could not be found in the PHARMBALL database.
+        </p>
+
+        <a href="players.html" class="primary-button">
+            Return to Players
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <h3>PHARMBALL</h3>
+    <p>United by Football. Driven by Passion.</p>
+    <small>© 2026 PHARMBALL Football League. All rights reserved.</small>
+</footer>
+
+<nav class="bottom-nav">
+    <a href="index.html"><span>⌂</span>Home</a>
+    <a href="matches.html"><span>▦</span>Matches</a>
+    <a href="standings.html"><span>🏆</span>Table</a>
+    <a href="teams.html"><span>♟</span>Teams</a>
+    <a href="login.html"><span>⚙</span>Admin</a>
+</nav>
+
+<script>
+
+// ==========================================
+// PHARMBALL FIREBASE CONFIGURATION
+// ==========================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCO_B5VI3r2hRZEK87BV20hsCHYL3nPVaE",
+    authDomain: "pharmball.firebaseapp.com",
+    projectId: "pharmball",
+    storageBucket: "pharmball.firebasestorage.app",
+    messagingSenderId: "569919975229",
+    appId: "1:569919975229:web:b6f453cbe6512ef9129f54",
+    measurementId: "G-Q68QTWSLSJ"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.firestore();
+
+
+// ==========================================
+// MOBILE NAVIGATION
+// ==========================================
+
+document.getElementById("menuButton")
+.addEventListener("click", function() {
+    document.getElementById("mainNav").classList.toggle("show");
+});
+
+
+// ==========================================
+// TEAM INFORMATION
+// ==========================================
+
+const teamFallbackNames = {
+    "team-a": "Team A",
+    "team-b": "Team B",
+    "team-c": "Team C"
+};
+
+
+// ==========================================
+// PAGE ELEMENTS
+// ==========================================
+
+const loadingMessage = document.getElementById("loadingMessage");
+const profileContent = document.getElementById("profileContent");
+const notFound = document.getElementById("notFound");
+
+function setText(id, value) {
+    document.getElementById(id).textContent = value;
+}
+
+function showNotFound(title, message) {
+    loadingMessage.style.display = "none";
+    profileContent.style.display = "none";
+    notFound.style.display = "block";
+
+    setText("notFoundTitle", title);
+    setText("notFoundMessage", message);
+}
+
+
+// ==========================================
+// PLAYER PROFILE LOADER
+// ==========================================
+
+async function loadPlayerProfile() {
+
+    const params = new URLSearchParams(window.location.search);
+    const playerId = params.get("id");
+
+    if (!playerId) {
+        showNotFound(
+            "Player Not Found",
+            "No player ID was supplied. Return to the player directory and select a player."
+        );
+        return;
+    }
+
+    try {
+
+        // Retrieve the exact player document.
+        const playerDoc = await db
+            .collection("players")
+            .doc(playerId)
+            .get();
+
+        if (!playerDoc.exists) {
+            showNotFound(
+                "Player Not Found",
+                "This player does not exist in the PHARMBALL database."
+            );
+            return;
+        }
+
+        const player = playerDoc.data();
+
+        // Only active players appear in the public directory.
+        if (player.status !== "active") {
+            showNotFound(
+                "Player Not Available",
+                "This player is not currently registered as an active PHARMBALL player."
+            );
+            return;
+        }
+
+        const teamId = player.teamId;
+
+        if (!teamFallbackNames[teamId]) {
+            showNotFound(
+                "Team Information Unavailable",
+                "This player's team assignment is missing or invalid. Please contact the league administrator."
+            );
+            return;
+        }
+
+        const playerName = player.name || "Unnamed Player";
+
+        // Retrieve team name if a team document exists.
+        const teamDoc = await db
+            .collection("teams")
+            .doc(teamId)
+            .get();
+
+        let teamName = teamFallbackNames[teamId];
+
+        if (teamDoc.exists) {
+            const teamData = teamDoc.data();
+            teamName = teamData.name || teamName;
+        }
+
+        // Generate player initials.
+        const initials = playerName
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(word => word.charAt(0).toUpperCase())
+            .join("");
+
+        // Update profile information.
+        document.title = playerName + " | PHARMBALL";
+
+        setText("playerAvatar", initials || "P");
+        setText("playerName", playerName);
+        setText(
+            "playerDescription",
+            "Registered PHARMBALL football player"
+        );
+
+        setText("playerTeam", teamName);
+        setText("teamName", teamName);
+        setText("registeredTeam", teamName);
+
+        setText("playerId", playerDoc.id);
+
+        // Optional fields: display only if recorded.
+        setText(
+            "shirtNumber",
+            player.shirtNumber !== undefined &&
+            player.shirtNumber !== null &&
+            player.shirtNumber !== ""
+                ? player.shirtNumber
+                : "Not assigned"
+        );
+
+        setText(
+            "playerPosition",
+            player.position || "Not assigned"
+        );
+
+        setText("profileStatus", "ACTIVE");
+        setText("registrationStatus", "Active");
+
+        // Statistics remain placeholders until match records
+        // and player performance tracking are implemented.
+        setText("appearances", "0");
+        setText("goals", "0");
+        setText("assists", "0");
+        setText("cards", "0");
+
+        // Link to the correct team profile.
+        document.getElementById("teamProfileLink").href =
+            "team-details.html?id=" + encodeURIComponent(teamId);
+
+        // Reveal the completed profile.
+        loadingMessage.style.display = "none";
+        profileContent.style.display = "block";
+
+    } catch (error) {
+
+        console.error("Player profile error:", error);
+
+        showNotFound(
+            "Unable to Load Profile",
+            "A database or connection error occurred. Check your internet connection and Firestore permissions, then try again. Error: " + error.message
+        );
+
+    }
+}
+
+
+// ==========================================
+// START
+// ==========================================
+
+loadPlayerProfile();
+
+</script>
+
+</body>
+</html>
+

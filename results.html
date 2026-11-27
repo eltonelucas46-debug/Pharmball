@@ -1,0 +1,998 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07552e">
+<title>PHARMBALL | Match Results</title>
+
+<style>
+:root{
+--green:#08783e;
+--dark-green:#07552e;
+--green-light:#e9f7ee;
+--green-soft:#f3faf5;
+--white:#fff;
+--background:#f5f8f5;
+--text:#17251c;
+--muted:#78857c;
+--border:#e5ece6;
+--gold:#e6b83f;
+--shadow:0 5px 20px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--background);color:var(--text)}
+a{text-decoration:none;color:inherit}
+.top-header{background:white;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-icon{background:var(--green);color:white;width:43px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:25px;font-weight:bold}
+.brand h2{font-size:21px;color:var(--dark-green)}
+.brand h2 span{color:var(--green)}
+.brand small{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.menu-button{border:0;background:var(--green-light);color:var(--green);font-size:25px;padding:7px 12px;border-radius:8px;cursor:pointer}
+.main-nav{background:var(--dark-green);padding:12px 6%;display:flex;gap:25px;overflow-x:auto}
+.main-nav a{color:white;font-size:13px;white-space:nowrap}
+.main-nav a:hover{color:var(--gold)}
+.container{max-width:1200px;margin:auto;padding:30px 6%}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.heading h1{font-size:26px;color:var(--dark-green);margin-bottom:7px}
+.heading p{font-size:13px;color:var(--muted)}
+.season{background:var(--green-light);color:var(--green);padding:9px 13px;border-radius:20px;font-size:12px;font-weight:bold}
+.notice{background:#fff8e5;border:1px solid #f2dfaa;color:#765a12;padding:14px;border-radius:10px;font-size:13px;line-height:1.6;margin-bottom:22px}
+.notice.success{background:var(--green-light);border-color:#cce9d5;color:var(--dark-green)}
+.notice.error{background:#fff0f0;border-color:#f5d0d0;color:#a32b2b}
+.section-title{font-size:18px;color:var(--dark-green);margin:25px 0 14px}
+.panel{background:white;padding:20px;border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow);margin-bottom:20px}
+.panel h3{font-size:16px;color:var(--dark-green);margin-bottom:16px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:white;font-size:13px;color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+textarea{resize:vertical;min-height:75px}
+input:disabled,select:disabled,textarea:disabled{background:#f2f5f2;color:#68736b}
+.score-area{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.score-area input{text-align:center;font-size:28px;font-weight:bold;color:var(--green);padding:15px}
+.score-divider{font-weight:bold;color:var(--muted)}
+.btn{border:0;background:var(--green);color:white;padding:12px 18px;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer}
+.btn:hover{background:var(--dark-green)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.secondary{background:var(--green-light);color:var(--green)}
+.btn.danger{background:#fff0f0;color:#b52b2b}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.filters input{flex:1;min-width:180px}
+.filters select{width:auto;min-width:130px}
+.result-card{background:white;border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:13px;box-shadow:var(--shadow)}
+.result-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.result-date{font-size:12px;color:var(--muted)}
+.completed{background:var(--green-light);color:var(--green);font-size:11px;font-weight:bold;padding:6px 10px;border-radius:20px}
+.match-score{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center}
+.team{font-size:14px;font-weight:bold;color:var(--dark-green)}
+.score{font-size:24px;font-weight:bold;color:var(--green);white-space:nowrap}
+.result-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.6}
+.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.result-actions button{padding:8px 12px;font-size:11px}
+.empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:13px;line-height:1.7}
+.empty span{font-size:30px;display:block;margin-bottom:10px}
+.status-text{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.footer{background:var(--dark-green);color:white;text-align:center;padding:28px 15px;margin-top:30px}
+.footer h3{letter-spacing:2px;margin-bottom:8px}
+.footer p{font-size:13px;margin-bottom:10px}
+.footer small{font-size:11px;color:#c9dfd0}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 3%;z-index:20}
+.bottom-nav a{font-size:10px;color:var(--muted);text-align:center}
+.bottom-nav span{display:block;font-size:19px;margin-bottom:3px}
+.bottom-nav a.active{color:var(--green);font-weight:bold}
+.loading{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:750px){
+.main-nav{display:none;flex-direction:column}
+.main-nav.show{display:flex}
+.container{padding:23px 5% 90px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.heading h1{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-header">
+<div class="brand">
+<div class="brand-icon">P</div>
+<div>
+<h2>PHARM<span>BALL</span></h2>
+<small>FOOTBALL LEAGUE</small>
+</div>
+</div>
+<button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+</header>
+
+<nav class="main-nav" id="mainNav">
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="fixtures.html">Fixtures</a>
+<a href="matches.html">Matches</a>
+<a href="results.html">Results</a>
+<a href="standings.html">Standings</a>
+<a href="teams.html">Teams</a>
+<a href="players.html">Players</a>
+<a href="#" id="logoutLink">Logout</a>
+</nav>
+
+<main class="container">
+
+<section class="heading">
+<div>
+<h1>Match Results</h1>
+<p>Record and manage completed PHARMBALL matches.</p>
+</div>
+<div class="season">2026/2027 SEASON</div>
+</section>
+
+<div id="pageNotice" class="notice">
+Connecting to PHARMBALL...
+</div>
+
+<section class="panel" id="resultPanel" hidden>
+
+<h3 id="formTitle">🏆 Record Match Result</h3>
+
+<p class="status-text">
+Select an existing fixture and enter its final score.
+Saving a result updates the original fixture in Firestore.
+</p>
+
+<form id="resultForm">
+
+<div class="form-grid">
+
+<div class="field full">
+<label for="fixtureSelect">Select Fixture</label>
+<select id="fixtureSelect" required>
+<option value="">Loading fixtures...</option>
+</select>
+</div>
+
+<div class="field">
+<label for="homeTeam">Home Team</label>
+<input id="homeTeam" type="text" readonly>
+</div>
+
+<div class="field">
+<label for="awayTeam">Away Team</label>
+<input id="awayTeam" type="text" readonly>
+</div>
+
+<div class="field full">
+<label>Final Score</label>
+<div class="score-area">
+<input type="number" id="homeScore" min="0" max="99" placeholder="0" required>
+<div class="score-divider">VS</div>
+<input type="number" id="awayScore" min="0" max="99" placeholder="0" required>
+</div>
+</div>
+
+<div class="field">
+<label for="matchDate">Match Date</label>
+<input type="date" id="matchDate" readonly>
+</div>
+
+<div class="field">
+<label for="matchTime">Kickoff Time</label>
+<input type="time" id="matchTime" readonly>
+</div>
+
+<div class="field">
+<label for="venue">Venue</label>
+<input type="text" id="venue" placeholder="Match venue">
+</div>
+
+<div class="field">
+<label for="referee">Referee</label>
+<input type="text" id="referee" placeholder="Referee name">
+</div>
+
+<div class="field full">
+<label for="goalscorers">Goalscorers</label>
+<textarea id="goalscorers" placeholder="Enter goalscorers and their teams, if known"></textarea>
+</div>
+
+<div class="field full">
+<label for="events">Match Events / Additional Notes</label>
+<textarea id="events" placeholder="Record relevant match events and notes"></textarea>
+</div>
+
+</div>
+
+<div class="form-actions">
+<button type="submit" class="btn" id="saveButton">Save Official Result</button>
+<button type="button" class="btn secondary" id="clearButton">Clear Form</button>
+</div>
+
+</form>
+</section>
+
+<section id="readOnlyNotice" class="notice" hidden>
+You are signed in as a team coach. You can view recorded results, but only the super administrator can currently publish or edit official results.
+</section>
+
+<h2 class="section-title">Recorded Results</h2>
+
+<div class="filters">
+<input type="search" id="searchInput" placeholder="Search teams or venue...">
+<select id="teamFilter">
+<option value="All">All Teams</option>
+<option value="team-a">Team A</option>
+<option value="team-b">Team B</option>
+<option value="team-c">Team C</option>
+</select>
+</div>
+
+<div id="resultList">
+<div class="panel empty">
+<span>🏆</span>
+Loading match results...
+</div>
+</div>
+
+</main>
+
+<footer class="footer">
+<h3>PHARMBALL</h3>
+<p>United by Football. Driven by Passion.</p>
+<small>© 2026 PHARMBALL Football League. All rights reserved.</small>
+</footer>
+
+<nav class="bottom-nav">
+<a href="index.html"><span>⌂</span>Home</a>
+<a href="fixtures.html"><span>▦</span>Fixtures</a>
+<a href="standings.html"><span>🏆</span>Table</a>
+<a href="teams.html"><span>♟</span>Teams</a>
+<a href="dashboard.html"><span>⚙</span>Admin</a>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+"use strict";
+
+// ========================================
+// 1. FIREBASE CONFIGURATION
+// ========================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCO_B5VI3r2hRZEK87BV20hsCHYL3nPVaE",
+    authDomain: "pharmball.firebaseapp.com",
+    projectId: "pharmball",
+    storageBucket: "pharmball.firebasestorage.app",
+    messagingSenderId: "569919975229",
+    appId: "1:569919975229:web:b6f453cbe6512ef9129f54",
+    measurementId: "G-Q68QTWSLSJ"
+};
+
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// ========================================
+// 2. PAGE ELEMENTS
+// ========================================
+
+const menuButton = document.getElementById("menuButton");
+const mainNav = document.getElementById("mainNav");
+const pageNotice = document.getElementById("pageNotice");
+const resultPanel = document.getElementById("resultPanel");
+const readOnlyNotice = document.getElementById("readOnlyNotice");
+const resultForm = document.getElementById("resultForm");
+const fixtureSelect = document.getElementById("fixtureSelect");
+const resultList = document.getElementById("resultList");
+const searchInput = document.getElementById("searchInput");
+const teamFilter = document.getElementById("teamFilter");
+const saveButton = document.getElementById("saveButton");
+
+let currentUser = null;
+let currentProfile = null;
+let isSuperAdmin = false;
+let matches = [];
+let teams = {};
+let editingId = null;
+let matchesReady = false;
+let teamsReady = false;
+let unsubscribeMatches = null;
+let unsubscribeTeams = null;
+
+// ========================================
+// 3. NAVIGATION
+// ========================================
+
+menuButton.addEventListener("click", () => {
+    mainNav.classList.toggle("show");
+});
+
+document.getElementById("logoutLink").addEventListener("click", async event => {
+    event.preventDefault();
+
+    try {
+        await auth.signOut();
+        window.location.replace("login.html");
+    } catch (error) {
+        alert("Could not sign out: " + error.message);
+    }
+});
+
+// ========================================
+// 4. MESSAGE HANDLER
+// ========================================
+
+function showNotice(text, type = "") {
+    pageNotice.textContent = text;
+    pageNotice.className = "notice" + (type ? " " + type : "");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    }[char]));
+}
+
+// ========================================
+// 5. DATE FORMATTER
+// ========================================
+
+function formatDate(dateString) {
+    if (!dateString) return "Date not recorded";
+
+    const date = new Date(dateString + "T12:00:00");
+
+    if (Number.isNaN(date.getTime())) {
+        return dateString;
+    }
+
+    return date.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+// ========================================
+// 6. TEAM NAME LOOKUP
+// ========================================
+
+function teamName(teamId) {
+    if (teams[teamId] && teams[teamId].name) {
+        return teams[teamId].name;
+    }
+
+    const fallback = {
+        "team-a": "Team A",
+        "team-b": "Team B",
+        "team-c": "Team C"
+    };
+
+    return fallback[teamId] || "Unknown Team";
+}
+
+// ========================================
+// 7. AUTHENTICATION AND ROLE CHECK
+// ========================================
+
+auth.onAuthStateChanged(async user => {
+
+    if (!user) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    currentUser = user;
+
+    try {
+
+        const userDoc = await db
+            .collection("users")
+            .doc(user.uid)
+            .get();
+
+        if (!userDoc.exists) {
+            throw new Error("Your PHARMBALL user profile was not found.");
+        }
+
+        currentProfile = userDoc.data();
+
+        if (currentProfile.active !== true) {
+            throw new Error("Your PHARMBALL account is inactive.");
+        }
+
+        if (!["superAdmin", "coach"].includes(currentProfile.role)) {
+            throw new Error("You do not have permission to access this page.");
+        }
+
+        if (currentProfile.role === "coach") {
+
+            const validTeams = ["team-a", "team-b", "team-c"];
+
+            if (!validTeams.includes(currentProfile.teamId)) {
+                throw new Error("Your coach account has no valid team assignment.");
+            }
+
+            const teamDoc = await db
+                .collection("teams")
+                .doc(currentProfile.teamId)
+                .get();
+
+            if (!teamDoc.exists || teamDoc.data().coachUid !== user.uid) {
+                throw new Error("Your official team assignment could not be verified.");
+            }
+        }
+
+        isSuperAdmin = currentProfile.role === "superAdmin";
+
+        if (isSuperAdmin) {
+            resultPanel.hidden = false;
+            readOnlyNotice.hidden = true;
+            showNotice("Administrator access verified. You can publish and manage official match results.", "success");
+        } else {
+            resultPanel.hidden = true;
+            readOnlyNotice.hidden = false;
+            showNotice("Coach access verified. You have read-only access to match results.", "success");
+        }
+
+        startDataListeners();
+
+    } catch (error) {
+
+        console.error("Access verification error:", error);
+
+        showNotice(
+            error.code === "permission-denied"
+                ? "Permission denied. Check your Firestore user and security rules."
+                : error.message,
+            "error"
+        );
+
+        await auth.signOut().catch(() => {});
+    }
+
+});
+
+// ========================================
+// 8. LOAD TEAMS AND MATCHES
+// ========================================
+
+function startDataListeners() {
+
+    unsubscribeTeams = db
+        .collection("teams")
+        .onSnapshot(snapshot => {
+
+            teams = {};
+
+            snapshot.forEach(doc => {
+                teams[doc.id] = doc.data();
+            });
+
+            teamsReady = true;
+            refreshPage();
+
+        }, error => {
+            console.error("Team loading error:", error);
+            showNotice("Unable to load team information: " + error.message, "error");
+        });
+
+    unsubscribeMatches = db
+        .collection("matches")
+        .onSnapshot(snapshot => {
+
+            matches = [];
+
+            snapshot.forEach(doc => {
+                matches.push({
+                    id: doc.id,
+                    ...doc.data()
+                });
+            });
+
+            matchesReady = true;
+            refreshPage();
+
+        }, error => {
+            console.error("Match loading error:", error);
+            showNotice("Unable to load fixtures and results: " + error.message, "error");
+        });
+}
+
+function refreshPage() {
+
+    if (!teamsReady || !matchesReady) {
+        resultList.innerHTML = '<div class="panel loading">Loading PHARMBALL data...</div>';
+        return;
+    }
+
+    populateFixtureSelect();
+    renderResults();
+}
+
+// ========================================
+// 9. FIXTURE SELECTOR
+// ========================================
+
+function populateFixtureSelect() {
+
+    if (!isSuperAdmin) return;
+
+    const previousValue = fixtureSelect.value;
+
+    const available = matches.filter(match => {
+        return match.homeTeamId &&
+               match.awayTeamId &&
+               match.status !== "cancelled" &&
+               match.status !== "postponed";
+    });
+
+    fixtureSelect.innerHTML =
+        '<option value="">Select a scheduled fixture</option>';
+
+    available.sort((a, b) => {
+        return String(a.date || "").localeCompare(String(b.date || ""));
+    });
+
+    available.forEach(match => {
+
+        const option = document.createElement("option");
+
+        option.value = match.id;
+
+        option.textContent =
+            teamName(match.homeTeamId) +
+            " vs " +
+            teamName(match.awayTeamId) +
+            " — " +
+            formatDate(match.date) +
+            (match.status === "full time" ? " (Full Time)" : "");
+
+        fixtureSelect.appendChild(option);
+    });
+
+    if (available.some(match => match.id === previousValue)) {
+        fixtureSelect.value = previousValue;
+    }
+}
+
+// ========================================
+// 10. SELECT FIXTURE
+// ========================================
+
+fixtureSelect.addEventListener("change", () => {
+
+    const match = matches.find(item => item.id === fixtureSelect.value);
+
+    if (!match) {
+        document.getElementById("homeTeam").value = "";
+        document.getElementById("awayTeam").value = "";
+        document.getElementById("matchDate").value = "";
+        document.getElementById("matchTime").value = "";
+        return;
+    }
+
+    document.getElementById("homeTeam").value = teamName(match.homeTeamId);
+    document.getElementById("awayTeam").value = teamName(match.awayTeamId);
+    document.getElementById("matchDate").value = match.date || "";
+    document.getElementById("matchTime").value = match.kickoffTime || "";
+    document.getElementById("venue").value = match.venue || "";
+
+    document.getElementById("homeScore").value =
+        Number.isInteger(match.homeScore) ? match.homeScore : "";
+
+    document.getElementById("awayScore").value =
+        Number.isInteger(match.awayScore) ? match.awayScore : "";
+
+    document.getElementById("referee").value = match.referee || "";
+    document.getElementById("goalscorers").value = match.goalscorers || "";
+    document.getElementById("events").value = match.events || "";
+
+    editingId = match.status === "full time" ? match.id : null;
+
+    document.getElementById("formTitle").textContent =
+        editingId ? "✏️ Edit Match Result" : "🏆 Record Match Result";
+
+    saveButton.textContent =
+        editingId ? "Update Official Result" : "Save Official Result";
+});
+
+// ========================================
+// 11. CLEAR FORM
+// ========================================
+
+function clearForm() {
+
+    resultForm.reset();
+
+    editingId = null;
+
+    document.getElementById("homeTeam").value = "";
+    document.getElementById("awayTeam").value = "";
+    document.getElementById("matchDate").value = "";
+    document.getElementById("matchTime").value = "";
+
+    document.getElementById("formTitle").textContent =
+        "🏆 Record Match Result";
+
+    saveButton.textContent = "Save Official Result";
+}
+
+document.getElementById("clearButton").addEventListener("click", clearForm);
+
+// ========================================
+// 12. SAVE OFFICIAL RESULT TO FIRESTORE
+// ========================================
+
+resultForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!isSuperAdmin || !currentUser) {
+        showNotice("Only the super administrator can publish official results.", "error");
+        return;
+    }
+
+    const matchId = fixtureSelect.value;
+
+    const match = matches.find(item => item.id === matchId);
+
+    if (!match) {
+        showNotice("Please select a valid existing fixture.", "error");
+        return;
+    }
+
+    const homeScoreInput = document.getElementById("homeScore");
+    const awayScoreInput = document.getElementById("awayScore");
+
+    if (
+        homeScoreInput.value === "" ||
+        awayScoreInput.value === ""
+    ) {
+        showNotice("Please enter both final scores.", "error");
+        return;
+    }
+
+    const homeScore = Number(homeScoreInput.value);
+    const awayScore = Number(awayScoreInput.value);
+
+    if (
+        !Number.isInteger(homeScore) ||
+        !Number.isInteger(awayScore) ||
+        homeScore < 0 ||
+        awayScore < 0 ||
+        homeScore > 99 ||
+        awayScore > 99
+    ) {
+        showNotice("Enter valid whole-number scores between 0 and 99.", "error");
+        return;
+    }
+
+    if (match.homeTeamId === match.awayTeamId) {
+        showNotice("A team cannot play against itself.", "error");
+        return;
+    }
+
+    if (!match.date) {
+        showNotice("This fixture has no recorded match date.", "error");
+        return;
+    }
+
+    const matchDay = new Date(match.date + "T12:00:00").getDay();
+
+    if (matchDay !== 5 && matchDay !== 6) {
+        showNotice("PHARMBALL matches must be scheduled for Fridays or Saturdays.", "error");
+        return;
+    }
+
+    const resultData = {
+
+        homeScore,
+        awayScore,
+
+        referee: document.getElementById("referee").value.trim(),
+
+        goalscorers: document.getElementById("goalscorers").value.trim(),
+
+        events: document.getElementById("events").value.trim(),
+
+        status: "full time",
+
+        resultUpdatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+
+        resultUpdatedBy: currentUser.uid,
+
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+
+        updatedBy: currentUser.uid
+    };
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving Result...";
+
+    try {
+
+        await db
+            .collection("matches")
+            .doc(matchId)
+            .update(resultData);
+
+        showNotice(
+            "Official result successfully saved to PHARMBALL. The fixture is now marked Full Time.",
+            "success"
+        );
+
+        clearForm();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        console.error("Result saving error:", error);
+
+        showNotice(
+            error.code === "permission-denied"
+                ? "Permission denied. Your current Firestore rules may not allow this update."
+                : "Could not save the result: " + error.message,
+            "error"
+        );
+
+    } finally {
+
+        saveButton.disabled = false;
+
+        saveButton.textContent =
+            editingId ? "Update Official Result" : "Save Official Result";
+    }
+
+});
+
+// ========================================
+// 13. DISPLAY RECORDED RESULTS
+// ========================================
+
+function renderResults() {
+
+    const query = searchInput.value.toLowerCase().trim();
+    const selectedTeam = teamFilter.value;
+
+    const completed = matches.filter(match => {
+        return match.status === "full time" &&
+               Number.isInteger(match.homeScore) &&
+               Number.isInteger(match.awayScore);
+    });
+
+    const filtered = completed.filter(match => {
+
+        const home = teamName(match.homeTeamId);
+        const away = teamName(match.awayTeamId);
+
+        const searchable = (
+            home + " " +
+            away + " " +
+            (match.venue || "") + " " +
+            (match.referee || "")
+        ).toLowerCase();
+
+        return searchable.includes(query) &&
+            (
+                selectedTeam === "All" ||
+                match.homeTeamId === selectedTeam ||
+                match.awayTeamId === selectedTeam
+            );
+    });
+
+    if (!filtered.length) {
+
+        resultList.innerHTML = `
+            <div class="panel empty">
+                <span>🏆</span>
+                No completed match results found.
+                <br>
+                Published results will appear here automatically.
+            </div>
+        `;
+
+        return;
+    }
+
+    filtered.sort((a, b) => {
+        return String(b.date || "").localeCompare(String(a.date || ""));
+    });
+
+    resultList.innerHTML = filtered.map(match => {
+
+        const home = teamName(match.homeTeamId);
+        const away = teamName(match.awayTeamId);
+
+        return `
+        <div class="result-card">
+
+            <div class="result-top">
+                <div class="result-date">
+                    ${escapeHTML(formatDate(match.date))}
+                </div>
+                <span class="completed">FULL TIME</span>
+            </div>
+
+            <div class="match-score">
+                <div class="team">${escapeHTML(home)}</div>
+
+                <div class="score">
+                    ${match.homeScore} - ${match.awayScore}
+                </div>
+
+                <div class="team">${escapeHTML(away)}</div>
+            </div>
+
+            <div class="result-meta">
+                <span>🕒 ${escapeHTML(match.kickoffTime || "Time not recorded")}</span>
+                <span>📍 ${escapeHTML(match.venue || "Venue not recorded")}</span>
+                ${match.referee ? `<span>⚖️ ${escapeHTML(match.referee)}</span>` : ""}
+            </div>
+
+            ${match.goalscorers ? `
+                <div class="result-meta">
+                    ⚽ ${escapeHTML(match.goalscorers)}
+                </div>
+            ` : ""}
+
+            ${match.events ? `
+                <div class="result-meta">
+                    📝 ${escapeHTML(match.events)}
+                </div>
+            ` : ""}
+
+            <div class="result-actions">
+                ${isSuperAdmin ? `
+                    <button class="btn secondary" onclick="editResult('${match.id}')">
+                        Edit Result
+                    </button>
+
+                    <button class="btn danger" onclick="removeResult('${match.id}')">
+                        Remove Result
+                    </button>
+                ` : ""}
+            </div>
+
+        </div>
+        `;
+    }).join("");
+}
+
+// ========================================
+// 14. EDIT RESULT
+// ========================================
+
+function editResult(id) {
+
+    if (!isSuperAdmin) return;
+
+    const match = matches.find(item => item.id === id);
+
+    if (!match) return;
+
+    fixtureSelect.value = id;
+    fixtureSelect.dispatchEvent(new Event("change"));
+
+    editingId = id;
+
+    document.getElementById("formTitle").textContent =
+        "✏️ Edit Match Result";
+
+    saveButton.textContent = "Update Official Result";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// ========================================
+// 15. REMOVE RESULT
+// ========================================
+
+async function removeResult(id) {
+
+    if (!isSuperAdmin || !currentUser) return;
+
+    const confirmed = confirm(
+        "Are you sure you want to remove this result? The original fixture will be restored to Upcoming."
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        await db.collection("matches").doc(id).update({
+
+            status: "upcoming",
+
+            homeScore: firebase.firestore.FieldValue.delete(),
+
+            awayScore: firebase.firestore.FieldValue.delete(),
+
+            referee: firebase.firestore.FieldValue.delete(),
+
+            goalscorers: firebase.firestore.FieldValue.delete(),
+
+            events: firebase.firestore.FieldValue.delete(),
+
+            resultUpdatedAt: firebase.firestore.FieldValue.delete(),
+
+            resultUpdatedBy: firebase.firestore.FieldValue.delete(),
+
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+
+            updatedBy: currentUser.uid
+
+        });
+
+        showNotice(
+            "Result removed. The original fixture has been restored to Upcoming.",
+            "success"
+        );
+
+        if (editingId === id) {
+            clearForm();
+        }
+
+    } catch (error) {
+
+        console.error("Result removal error:", error);
+
+        showNotice(
+            error.code === "permission-denied"
+                ? "Permission denied. Only an authorized administrator can remove results."
+                : "Could not remove the result: " + error.message,
+            "error"
+        );
+    }
+}
+
+// ========================================
+// 16. SEARCH AND FILTERS
+// ========================================
+
+searchInput.addEventListener("input", renderResults);
+teamFilter.addEventListener("change", renderResults);
+
+// ========================================
+// 17. CLEAN UP LISTENERS
+// ========================================
+
+window.addEventListener("beforeunload", () => {
+
+    if (unsubscribeMatches) {
+        unsubscribeMatches();
+    }
+
+    if (unsubscribeTeams) {
+        unsubscribeTeams();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+

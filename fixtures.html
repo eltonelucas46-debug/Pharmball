@@ -1,0 +1,888 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08783e">
+<title>PHARMBALL | Fixture Management</title>
+
+<style>
+:root {
+--green:#08783e;
+--dark-green:#07552e;
+--green-light:#e9f7ee;
+--green-soft:#f3faf5;
+--white:#fff;
+--background:#f5f8f5;
+--text:#17251c;
+--muted:#78857c;
+--border:#e5ece6;
+--gold:#e6b83f;
+--shadow:0 5px 20px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--background);color:var(--text);padding-bottom:75px}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font-family:inherit}
+.top-header{background:white;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-icon{background:var(--green);color:white;width:43px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:25px;font-weight:bold}
+.brand h2{font-size:21px;color:var(--dark-green)}
+.brand h2 span{color:var(--green)}
+.brand small{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.menu-button{border:0;background:var(--green-light);color:var(--green);font-size:25px;padding:7px 12px;border-radius:8px;cursor:pointer}
+.main-nav{background:var(--dark-green);padding:12px 6%;display:flex;gap:25px;overflow-x:auto}
+.main-nav a{color:white;font-size:13px;white-space:nowrap}
+.main-nav a:hover{color:var(--gold)}
+.container{max-width:1200px;margin:auto;padding:30px 6%}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.heading h1{font-size:26px;color:var(--dark-green);margin-bottom:7px}
+.heading p{font-size:13px;color:var(--muted)}
+.season{background:var(--green-light);color:var(--green);padding:9px 13px;border-radius:20px;font-size:12px;font-weight:bold}
+.notice{background:#fff8e5;border:1px solid #f2dfaa;color:#765a12;padding:14px;border-radius:10px;font-size:13px;line-height:1.6;margin-bottom:22px}
+.notice.success{background:#eaf8ef;border-color:#bce3c9;color:#176438}
+.notice.error{background:#fff0f0;border-color:#f0c5c5;color:#a32d2d}
+.notice.info{background:#edf5ff;border-color:#c9def8;color:#24558a}
+.section-title{font-size:18px;color:var(--dark-green);margin:25px 0 14px}
+.panel{background:white;padding:20px;border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow);margin-bottom:20px}
+.panel h3{font-size:16px;color:var(--dark-green);margin-bottom:16px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:bold;color:var(--text)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:13px;color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+input:disabled,select:disabled,textarea:disabled{background:#f1f3f1;cursor:not-allowed}
+textarea{resize:vertical;min-height:75px}
+.btn{border:0;background:var(--green);color:white;padding:12px 18px;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer}
+.btn:hover{background:var(--dark-green)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.secondary{background:var(--green-light);color:var(--green)}
+.btn.danger{background:#fff0f0;color:#b52b2b}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.filters input{flex:1;min-width:180px}
+.filters select{width:auto;min-width:130px}
+.fixture-card{background:white;border:1px solid var(--border);border-radius:12px;padding:17px;margin-bottom:12px;box-shadow:var(--shadow)}
+.fixture-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.fixture-date{font-size:12px;color:var(--muted)}
+.status{font-size:11px;padding:6px 10px;border-radius:20px;background:var(--green-light);color:var(--green);font-weight:bold}
+.status.postponed{background:#fff5df;color:#98701a}
+.status.cancelled{background:#f0f0f0;color:#666}
+.match-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center}
+.team{font-size:15px;font-weight:bold;color:var(--dark-green)}
+.vs{font-size:12px;color:var(--muted);font-weight:bold}
+.fixture-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+.fixture-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.fixture-actions button{padding:8px 12px;font-size:11px}
+.empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:13px;line-height:1.7}
+.empty span{font-size:30px;display:block;margin-bottom:10px}
+.footer{background:var(--dark-green);color:white;text-align:center;padding:28px 15px;margin-top:30px}
+.footer h3{letter-spacing:2px;margin-bottom:8px}
+.footer p{font-size:13px;margin-bottom:10px}
+.footer small{font-size:11px;color:#c9dfd0}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 3%;z-index:20}
+.bottom-nav a{font-size:10px;color:var(--muted);text-align:center}
+.bottom-nav span{display:block;font-size:19px;margin-bottom:3px}
+.bottom-nav a.active{color:var(--green);font-weight:bold}
+.account-info{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:750px){
+.main-nav{display:none;flex-direction:column}
+.main-nav.show{display:flex}
+.container{padding:23px 5% 90px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.heading h1{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-header">
+<div class="brand">
+<div class="brand-icon">P</div>
+<div>
+<h2>PHARM<span>BALL</span></h2>
+<small>FOOTBALL LEAGUE</small>
+</div>
+</div>
+<button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+</header>
+
+<nav class="main-nav" id="mainNav">
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="fixtures.html">Fixtures</a>
+<a href="results.html">Results</a>
+<a href="standings.html">Standings</a>
+<a href="teams.html">Teams</a>
+<a href="players.html">Players</a>
+<a href="login.html">Logout</a>
+</nav>
+
+<main class="container">
+
+<section class="heading">
+<div>
+<h1>Fixture Management</h1>
+<p>Schedule and manage PHARMBALL league matches.</p>
+</div>
+<div class="season">2026/2027 SEASON</div>
+</section>
+
+<div id="systemNotice" class="notice info">
+Connecting to PHARMBALL...
+</div>
+
+<section class="panel" id="fixturePanel">
+
+<h3 id="formTitle">➕ Create New Fixture</h3>
+
+<form id="fixtureForm">
+
+<div class="form-grid">
+
+<div class="field">
+<label for="homeTeam">Home Team</label>
+<select id="homeTeam" required disabled>
+<option value="">Loading teams...</option>
+</select>
+</div>
+
+<div class="field">
+<label for="awayTeam">Away Team</label>
+<select id="awayTeam" required disabled>
+<option value="">Loading teams...</option>
+</select>
+</div>
+
+<div class="field">
+<label for="matchDate">Match Date</label>
+<input type="date" id="matchDate" required disabled>
+</div>
+
+<div class="field">
+<label for="kickoff">Kickoff Time</label>
+<input type="time" id="kickoff" required disabled>
+</div>
+
+<div class="field">
+<label for="venue">Match Venue</label>
+<input type="text" id="venue" placeholder="Enter venue" disabled>
+</div>
+
+<div class="field">
+<label for="status">Match Status</label>
+<select id="status" disabled>
+<option value="upcoming">Upcoming</option>
+<option value="postponed">Postponed</option>
+<option value="cancelled">Cancelled</option>
+</select>
+</div>
+
+<div class="field full">
+<label for="notes">Additional Notes</label>
+<textarea id="notes" placeholder="Optional match information" disabled></textarea>
+</div>
+
+</div>
+
+<div class="form-actions">
+<button type="submit" class="btn" id="saveButton" disabled>Create Fixture</button>
+<button type="button" class="btn secondary" id="clearButton">Clear Form</button>
+</div>
+
+<p class="account-info" id="accountInfo">Administrator verification pending.</p>
+
+</form>
+</section>
+
+<h2 class="section-title">Scheduled Fixtures</h2>
+
+<div class="filters">
+<input type="search" id="searchInput" placeholder="Search teams or venue...">
+<select id="statusFilter">
+<option value="All">All Statuses</option>
+<option value="upcoming">Upcoming</option>
+<option value="postponed">Postponed</option>
+<option value="cancelled">Cancelled</option>
+</select>
+<select id="dayFilter">
+<option value="All">All Days</option>
+<option value="Friday">Friday</option>
+<option value="Saturday">Saturday</option>
+</select>
+</div>
+
+<div id="fixtureList">
+<div class="panel empty">
+<span>📅</span>
+Loading fixtures...
+</div>
+</div>
+
+</main>
+
+<footer class="footer">
+<h3>PHARMBALL</h3>
+<p>United by Football. Driven by Passion.</p>
+<small>© 2026 PHARMBALL Football League. All rights reserved.</small>
+</footer>
+
+<nav class="bottom-nav">
+<a href="index.html"><span>⌂</span>Home</a>
+<a href="fixtures.html" class="active"><span>▦</span>Fixtures</a>
+<a href="standings.html"><span>🏆</span>Table</a>
+<a href="teams.html"><span>♟</span>Teams</a>
+<a href="dashboard.html"><span>⚙</span>Admin</a>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+
+/* =================================
+   FIREBASE CONFIGURATION
+================================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCO_B5VI3r2hRZEK87BV20hsCHYL3nPVaE",
+    authDomain: "pharmball.firebaseapp.com",
+    projectId: "pharmball",
+    storageBucket: "pharmball.firebasestorage.app",
+    messagingSenderId: "569919975229",
+    appId: "1:569919975229:web:b6f453cbe6512ef9129f54",
+    measurementId: "G-Q68QTWSLSJ"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+
+/* =================================
+   PAGE STATE
+================================= */
+
+let fixtures = [];
+let teams = {};
+let editingId = null;
+let currentUser = null;
+let fixturesListener = null;
+let isAuthorized = false;
+
+const form = document.getElementById("fixtureForm");
+const fixtureList = document.getElementById("fixtureList");
+const searchInput = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
+const dayFilter = document.getElementById("dayFilter");
+
+const homeSelect = document.getElementById("homeTeam");
+const awaySelect = document.getElementById("awayTeam");
+const saveButton = document.getElementById("saveButton");
+const systemNotice = document.getElementById("systemNotice");
+
+
+/* =================================
+   MOBILE MENU
+================================= */
+
+document.getElementById("menuButton").addEventListener("click", () => {
+    document.getElementById("mainNav").classList.toggle("show");
+});
+
+
+/* =================================
+   NOTIFICATIONS
+================================= */
+
+function showNotice(message, type = "info") {
+    systemNotice.textContent = message;
+    systemNotice.className = "notice " + type;
+}
+
+
+/* =================================
+   HTML ESCAPING
+================================= */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    }[char]));
+}
+
+
+/* =================================
+   DATE HELPERS
+================================= */
+
+function getDayName(dateString) {
+    const date = new Date(dateString + "T12:00:00");
+    return date.toLocaleDateString("en-US", {weekday:"long"});
+}
+
+function formatDate(dateString) {
+    if (!dateString) return "Date not set";
+
+    const date = new Date(dateString + "T12:00:00");
+
+    return date.toLocaleDateString("en-GB", {
+        day:"numeric",
+        month:"short",
+        year:"numeric"
+    });
+}
+
+function isValidLeagueDay(dateString) {
+    const day = getDayName(dateString);
+    return day === "Friday" || day === "Saturday";
+}
+
+
+/* =================================
+   FORM ENABLE/DISABLE
+================================= */
+
+function setFormEnabled(enabled) {
+
+    document.querySelectorAll(
+        "#fixtureForm input, #fixtureForm select, #fixtureForm textarea"
+    ).forEach(element => {
+        element.disabled = !enabled;
+    });
+
+    saveButton.disabled = !enabled;
+}
+
+
+/* =================================
+   ADMINISTRATOR VERIFICATION
+================================= */
+
+auth.onAuthStateChanged(async user => {
+
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    currentUser = user;
+
+    try {
+
+        const userDoc = await db.collection("users")
+            .doc(user.uid)
+            .get();
+
+        if (!userDoc.exists) {
+            throw new Error("No administrator profile was found.");
+        }
+
+        const profile = userDoc.data();
+
+        if (profile.active !== true || profile.role !== "superAdmin") {
+            showNotice(
+                "Access denied. Only the active super administrator can manage fixtures.",
+                "error"
+            );
+
+            setFormEnabled(false);
+
+            document.getElementById("accountInfo").textContent =
+                "Your account does not have fixture management permission.";
+
+            return;
+        }
+
+        isAuthorized = true;
+
+        document.getElementById("accountInfo").textContent =
+            "Signed in as: " + (profile.displayName || user.email || "Super Administrator");
+
+        showNotice(
+            "Administrator verified. You can now create and manage league fixtures.",
+            "success"
+        );
+
+        await loadTeams();
+        setFormEnabled(true);
+        listenForFixtures();
+
+    } catch (error) {
+
+        console.error("Administrator verification failed:", error);
+
+        showNotice(
+            "Unable to verify administrator permissions. Check your Firebase user profile and Firestore rules.",
+            "error"
+        );
+
+        setFormEnabled(false);
+    }
+
+});
+
+
+/* =================================
+   LOAD TEAMS FROM FIRESTORE
+================================= */
+
+async function loadTeams() {
+
+    const snapshot = await db.collection("teams").get();
+
+    teams = {};
+
+    snapshot.forEach(doc => {
+        const data = doc.data();
+
+        teams[doc.id] = {
+            id: doc.id,
+            name: data.name || (
+                doc.id === "team-a" ? "Team A" :
+                doc.id === "team-b" ? "Team B" :
+                doc.id === "team-c" ? "Team C" :
+                doc.id
+            )
+        };
+    });
+
+    const teamIds = Object.keys(teams);
+
+    if (teamIds.length < 2) {
+        throw new Error("At least two teams must exist in Firestore.");
+    }
+
+    populateTeamSelects();
+}
+
+
+function populateTeamSelects() {
+
+    const options = Object.values(teams)
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map(team =>
+            `<option value="${escapeHTML(team.id)}">${escapeHTML(team.name)}</option>`
+        )
+        .join("");
+
+    homeSelect.innerHTML =
+        '<option value="">Select home team</option>' + options;
+
+    awaySelect.innerHTML =
+        '<option value="">Select away team</option>' + options;
+}
+
+
+/* =================================
+   TEAM NAME LOOKUP
+================================= */
+
+function teamName(teamId) {
+    return teams[teamId]?.name || teamId || "Team TBC";
+}
+
+
+/* =================================
+   CLEAR FORM
+================================= */
+
+function clearForm() {
+
+    form.reset();
+    editingId = null;
+
+    document.getElementById("formTitle").textContent =
+        "➕ Create New Fixture";
+
+    saveButton.textContent = "Create Fixture";
+}
+
+
+/* =================================
+   CLEAR BUTTON
+================================= */
+
+document.getElementById("clearButton")
+.addEventListener("click", clearForm);
+
+
+/* =================================
+   CREATE / UPDATE FIXTURE
+================================= */
+
+form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    if (!isAuthorized || !currentUser) {
+        alert("You are not authorized to manage fixtures.");
+        return;
+    }
+
+    const homeTeamId = homeSelect.value;
+    const awayTeamId = awaySelect.value;
+    const date = document.getElementById("matchDate").value;
+    const kickoffTime = document.getElementById("kickoff").value;
+
+    if (!homeTeamId || !awayTeamId || !date || !kickoffTime) {
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    if (homeTeamId === awayTeamId) {
+        alert("A team cannot play against itself.");
+        return;
+    }
+
+    if (!isValidLeagueDay(date)) {
+        alert("PHARMBALL fixtures must be scheduled for Fridays or Saturdays.");
+        return;
+    }
+
+    const fixtureData = {
+
+        homeTeamId,
+        awayTeamId,
+
+        date,
+        kickoffTime,
+
+        venue: document.getElementById("venue").value.trim(),
+
+        status: document.getElementById("status").value,
+
+        notes: document.getElementById("notes").value.trim(),
+
+        matchday: getDayName(date),
+
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+
+        updatedBy: currentUser.uid
+
+    };
+
+    saveButton.disabled = true;
+    saveButton.textContent = editingId ? "Updating..." : "Saving...";
+
+    try {
+
+        if (editingId) {
+
+            await db.collection("matches")
+                .doc(editingId)
+                .update(fixtureData);
+
+            showNotice("Fixture successfully updated in Firebase.", "success");
+
+        } else {
+
+            fixtureData.createdAt =
+                firebase.firestore.FieldValue.serverTimestamp();
+
+            fixtureData.createdBy = currentUser.uid;
+
+            await db.collection("matches").add(fixtureData);
+
+            showNotice("Fixture successfully saved to Firebase!", "success");
+        }
+
+        clearForm();
+
+    } catch (error) {
+
+        console.error("Fixture save error:", error);
+
+        alert(
+            "Unable to save fixture.\n\n" +
+            "Firebase response: " + error.message
+        );
+
+    } finally {
+
+        saveButton.disabled = false;
+        saveButton.textContent = editingId ? "Update Fixture" : "Create Fixture";
+
+    }
+
+});
+
+
+/* =================================
+   REAL-TIME FIXTURE LISTENER
+================================= */
+
+function listenForFixtures() {
+
+    if (fixturesListener) {
+        fixturesListener();
+    }
+
+    fixturesListener = db.collection("matches")
+        .onSnapshot(snapshot => {
+
+            fixtures = snapshot.docs.map(doc => ({
+                id: doc.id,
+                ...doc.data()
+            }));
+
+            fixtures.sort((a, b) => {
+                const first = (a.date || "") + " " + (a.kickoffTime || "");
+                const second = (b.date || "") + " " + (b.kickoffTime || "");
+                return first.localeCompare(second);
+            });
+
+            renderFixtures();
+
+        }, error => {
+
+            console.error("Fixture loading error:", error);
+
+            fixtureList.innerHTML = `
+                <div class="panel empty">
+                    <span>⚠️</span>
+                    Unable to load fixtures.<br>
+                    Check your Firestore match collection permissions.
+                </div>
+            `;
+
+        });
+
+}
+
+
+/* =================================
+   RENDER FIXTURES
+================================= */
+
+function renderFixtures() {
+
+    const query = searchInput.value.trim().toLowerCase();
+    const status = statusFilter.value;
+    const day = dayFilter.value;
+
+    const filtered = fixtures.filter(f => {
+
+        const home = teamName(f.homeTeamId);
+        const away = teamName(f.awayTeamId);
+
+        const weekday = f.date ? getDayName(f.date) : "";
+
+        const searchable = (
+            home + " " + away + " " + (f.venue || "")
+        ).toLowerCase();
+
+        return searchable.includes(query) &&
+            (status === "All" || f.status === status) &&
+            (day === "All" || weekday === day);
+
+    });
+
+    if (!filtered.length) {
+
+        fixtureList.innerHTML = `
+            <div class="panel empty">
+                <span>📅</span>
+                ${fixtures.length === 0
+                    ? "No fixtures have been created yet.<br>Create your first league fixture above."
+                    : "No matching fixtures found."}
+            </div>
+        `;
+
+        return;
+    }
+
+    fixtureList.innerHTML = filtered.map(f => {
+
+        const status = f.status || "upcoming";
+
+        const statusLabel = {
+            upcoming: "Upcoming",
+            postponed: "Postponed",
+            cancelled: "Cancelled"
+        }[status] || status;
+
+        return `
+        <div class="fixture-card">
+
+            <div class="fixture-top">
+                <div class="fixture-date">
+                    ${escapeHTML(formatDate(f.date))}
+                    · ${escapeHTML(f.date ? getDayName(f.date) : "")}
+                </div>
+
+                <span class="status ${escapeHTML(status)}">
+                    ${escapeHTML(statusLabel)}
+                </span>
+            </div>
+
+            <div class="match-teams">
+                <div class="team">
+                    ${escapeHTML(teamName(f.homeTeamId))}
+                </div>
+
+                <div class="vs">VS</div>
+
+                <div class="team">
+                    ${escapeHTML(teamName(f.awayTeamId))}
+                </div>
+            </div>
+
+            <div class="fixture-meta">
+                <span>🕒 ${escapeHTML(f.kickoffTime || "Time not set")}</span>
+                <span>📍 ${escapeHTML(f.venue || "Venue not set")}</span>
+            </div>
+
+            ${f.notes ? `
+                <div class="fixture-meta">
+                    ${escapeHTML(f.notes)}
+                </div>
+            ` : ""}
+
+            <div class="fixture-actions">
+
+                <button class="btn secondary"
+                    data-action="edit"
+                    data-id="${escapeHTML(f.id)}">
+                    Edit
+                </button>
+
+                <button class="btn danger"
+                    data-action="delete"
+                    data-id="${escapeHTML(f.id)}">
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+        `;
+
+    }).join("");
+
+}
+
+
+/* =================================
+   EDIT FIXTURE
+================================= */
+
+async function editFixture(id) {
+
+    if (!isAuthorized) return;
+
+    const fixture = fixtures.find(item => item.id === id);
+
+    if (!fixture) return;
+
+    editingId = id;
+
+    homeSelect.value = fixture.homeTeamId || "";
+    awaySelect.value = fixture.awayTeamId || "";
+
+    document.getElementById("matchDate").value = fixture.date || "";
+    document.getElementById("kickoff").value = fixture.kickoffTime || "";
+    document.getElementById("venue").value = fixture.venue || "";
+    document.getElementById("status").value = fixture.status || "upcoming";
+    document.getElementById("notes").value = fixture.notes || "";
+
+    document.getElementById("formTitle").textContent =
+        "✏️ Edit Fixture";
+
+    saveButton.textContent = "Update Fixture";
+
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+
+/* =================================
+   DELETE FIXTURE
+================================= */
+
+async function deleteFixture(id) {
+
+    if (!isAuthorized) {
+        alert("You are not authorized to delete fixtures.");
+        return;
+    }
+
+    const fixture = fixtures.find(item => item.id === id);
+
+    if (!fixture) return;
+
+    const confirmed = confirm(
+        "Delete this fixture?\n\n" +
+        teamName(fixture.homeTeamId) + " vs " +
+        teamName(fixture.awayTeamId) + "\n\n" +
+        "This action permanently removes the fixture document."
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        await db.collection("matches").doc(id).delete();
+
+        if (editingId === id) {
+            clearForm();
+        }
+
+        showNotice("Fixture successfully deleted from Firebase.", "success");
+
+    } catch (error) {
+
+        console.error("Fixture deletion error:", error);
+
+        alert("Unable to delete fixture: " + error.message);
+
+    }
+
+}
+
+
+/* =================================
+   FIXTURE ACTIONS
+================================= */
+
+fixtureList.addEventListener("click", event => {
+
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const id = button.dataset.id;
+
+    if (button.dataset.action === "edit") {
+        editFixture(id);
+    }
+
+    if (button.dataset.action === "delete") {
+        deleteFixture(id);
+    }
+
+});
+
+
+/* =================================
+   FILTERS
+================================= */
+
+searchInput.addEventListener("input", renderFixtures);
+statusFilter.addEventListener("change", renderFixtures);
+dayFilter.addEventListener("change", renderFixtures);
+
+</script>
+
+</body>
+</html>
+

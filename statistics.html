@@ -1,0 +1,1040 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08783e">
+
+    <title>Statistics | PHARMBALL Football League</title>
+
+    <style>
+        :root {
+            --green: #08783e;
+            --dark-green: #07552e;
+            --green-light: #e9f7ee;
+            --green-soft: #f3faf5;
+            --white: #ffffff;
+            --background: #f5f8f5;
+            --text: #17251c;
+            --muted: #78857c;
+            --border: #e5ece6;
+            --gold: #e6b83f;
+            --shadow: 0 5px 20px rgba(0,0,0,0.06);
+            --red: #dc4545;
+            --yellow: #e6b83f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            padding-bottom: 75px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .top-header {
+            background: var(--white);
+            padding: 15px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--green);
+            color: white;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            letter-spacing: 0.5px;
+            color: var(--dark-green);
+        }
+
+        .brand h2 span {
+            color: var(--green);
+        }
+
+        .brand small {
+            display: block;
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .menu-button {
+            display: none;
+            background: var(--green-light);
+            border: none;
+            color: var(--green);
+            font-size: 23px;
+            padding: 7px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .main-nav {
+            background: var(--white);
+            padding: 0 6%;
+            display: flex;
+            gap: 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .main-nav a {
+            padding: 15px 0;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--green);
+            border-bottom: 3px solid var(--green);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 25px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 29px;
+            color: var(--dark-green);
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .season-label {
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 11px;
+            font-weight: bold;
+            padding: 9px 13px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            color: var(--dark-green);
+            font-size: 19px;
+        }
+
+        .section-heading span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .overview-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 19px;
+            box-shadow: var(--shadow);
+        }
+
+        .overview-icon {
+            width: 39px;
+            height: 39px;
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+            margin-bottom: 14px;
+        }
+
+        .overview-card h2 {
+            color: var(--dark-green);
+            font-size: 27px;
+            margin-bottom: 6px;
+        }
+
+        .overview-card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .content-section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .team-comparison {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .team-stat-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            background: var(--green-soft);
+        }
+
+        .team-stat-card h3 {
+            color: var(--dark-green);
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .team-stat-card .points {
+            font-size: 27px;
+            font-weight: bold;
+            color: var(--green);
+            margin-bottom: 5px;
+        }
+
+        .team-stat-card .points-label {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 17px;
+        }
+
+        .team-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .team-metrics div {
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+
+        .team-metrics strong {
+            display: block;
+            color: var(--text);
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .team-metrics span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 570px;
+        }
+
+        .stats-table th {
+            background: var(--green-soft);
+            color: var(--muted);
+            font-size: 11px;
+            text-align: left;
+            padding: 14px 12px;
+            white-space: nowrap;
+        }
+
+        .stats-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .stats-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .stats-table .team-name {
+            color: var(--dark-green);
+            font-weight: bold;
+        }
+
+        .empty-table {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px 12px !important;
+            font-size: 12px !important;
+        }
+
+        .leaderboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .leaderboard-card {
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            overflow: hidden;
+        }
+
+        .leaderboard-header {
+            background: var(--green-soft);
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .leaderboard-header h3 {
+            font-size: 14px;
+            color: var(--dark-green);
+        }
+
+        .leaderboard-header span {
+            font-size: 18px;
+        }
+
+        .leaderboard-body {
+            padding: 16px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .discipline-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .discipline-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .card-symbol {
+            width: 35px;
+            height: 45px;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .yellow-card {
+            background: #f2ca43;
+        }
+
+        .red-card {
+            background: #dc4545;
+        }
+
+        .clean-symbol {
+            background: var(--green-light);
+            color: var(--green);
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .discipline-card h3 {
+            font-size: 23px;
+            color: var(--dark-green);
+            margin-bottom: 4px;
+        }
+
+        .discipline-card p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .notice {
+            background: var(--green-soft);
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 9px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 18px;
+        }
+
+        .loading-message {
+            text-align: center;
+            padding: 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer {
+            background: #073d23;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            margin-top: 35px;
+        }
+
+        .footer h3 {
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .footer p {
+            color: #c5d9cc;
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .footer small {
+            color: #a9c1b1;
+            font-size: 11px;
+        }
+
+        .bottom-nav {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .overview-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .discipline-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 750px) {
+            .top-header {
+                padding: 12px 5%;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .main-nav {
+                display: none;
+                flex-direction: column;
+                gap: 0;
+                padding: 5px 5%;
+            }
+
+            .main-nav.show {
+                display: flex;
+            }
+
+            .main-nav a {
+                padding: 13px 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .main-nav a.active {
+                border-bottom: 1px solid var(--border);
+                color: var(--green);
+            }
+
+            .container {
+                padding: 23px 16px;
+            }
+
+            .leaderboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bottom-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: white;
+                border-top: 1px solid var(--border);
+                justify-content: space-around;
+                padding: 9px 3px;
+                z-index: 100;
+            }
+
+            .bottom-nav a {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+                font-size: 10px;
+                color: var(--muted);
+            }
+
+            .bottom-nav a span {
+                font-size: 19px;
+            }
+
+            .bottom-nav a.active {
+                color: var(--green);
+                font-weight: bold;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+            }
+
+            .season-label {
+                font-size: 9px;
+                padding: 7px 9px;
+            }
+
+            .content-section {
+                padding: 16px;
+            }
+
+            .overview-card {
+                padding: 15px;
+            }
+
+            .overview-card h2 {
+                font-size: 23px;
+            }
+
+            .discipline-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .brand h2 {
+                font-size: 18px;
+            }
+
+            .page-heading h1 {
+                font-size: 21px;
+            }
+
+            .season-label {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="top-header">
+    <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+            <h2>PHARM<span>BALL</span></h2>
+            <small>FOOTBALL LEAGUE</small>
+        </div>
+    </div>
+
+    <button class="menu-button" id="menuButton"
+        aria-label="Toggle navigation">☰</button>
+</header>
+
+<nav class="main-nav" id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="matches.html">Matches</a>
+    <a href="standings.html">Standings</a>
+    <a href="teams.html">Teams</a>
+    <a href="players.html">Players</a>
+    <a href="statistics.html" class="active">Statistics</a>
+    <a href="news.html">News</a>
+</nav>
+
+<main class="container">
+
+    <div class="page-heading">
+        <div>
+            <h1>League Statistics</h1>
+            <p>Explore PHARMBALL team and player performance.</p>
+        </div>
+
+        <span class="season-label">2026/2027 SEASON</span>
+    </div>
+
+    <section class="overview-grid">
+
+        <div class="overview-card">
+            <div class="overview-icon">⚽</div>
+            <h2 id="totalGoals">0</h2>
+            <p>Total Goals Scored</p>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-icon">▦</div>
+            <h2 id="matchesPlayed">0</h2>
+            <p>Matches Played</p>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-icon">♟</div>
+            <h2 id="registeredPlayers">Loading...</h2>
+            <p>Registered Players</p>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-icon">🏆</div>
+            <h2 id="totalTeams">3</h2>
+            <p>Participating Teams</p>
+        </div>
+
+    </section>
+
+    <section class="content-section">
+
+        <div class="section-heading">
+            <h2>Team Performance</h2>
+            <span id="teamStatus">Loading team records...</span>
+        </div>
+
+        <div class="team-comparison" id="teamComparison">
+            <div class="loading-message">Loading team statistics...</div>
+        </div>
+
+    </section>
+
+    <section class="content-section">
+
+        <div class="section-heading">
+            <h2>Team Statistics Table</h2>
+            <span>Season overview</span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table class="stats-table">
+
+                <thead>
+                    <tr>
+                        <th>TEAM</th>
+                        <th>MP</th>
+                        <th>W</th>
+                        <th>D</th>
+                        <th>L</th>
+                        <th>GF</th>
+                        <th>GA</th>
+                        <th>GD</th>
+                        <th>PTS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="teamStatsTable">
+                    <tr>
+                        <td colspan="9" class="empty-table">
+                            Loading statistics...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="content-section">
+
+        <div class="section-heading">
+            <h2>Player Leaderboards</h2>
+            <span>Individual performance</span>
+        </div>
+
+        <div class="leaderboard-grid">
+
+            <div class="leaderboard-card">
+                <div class="leaderboard-header">
+                    <h3>Top Goal Scorers</h3>
+                    <span>⚽</span>
+                </div>
+                <div class="leaderboard-body">
+                    No goal records available yet.
+                    <br>
+                    Official match statistics will appear here.
+                </div>
+            </div>
+
+            <div class="leaderboard-card">
+                <div class="leaderboard-header">
+                    <h3>Top Assist Providers</h3>
+                    <span>🎯</span>
+                </div>
+                <div class="leaderboard-body">
+                    No assist records available yet.
+                    <br>
+                    Official match statistics will appear here.
+                </div>
+            </div>
+
+            <div class="leaderboard-card">
+                <div class="leaderboard-header">
+                    <h3>Most Appearances</h3>
+                    <span>👟</span>
+                </div>
+                <div class="leaderboard-body">
+                    Appearance records are not available yet.
+                </div>
+            </div>
+
+            <div class="leaderboard-card">
+                <div class="leaderboard-header">
+                    <h3>Clean Sheet Leaders</h3>
+                    <span>🧤</span>
+                </div>
+                <div class="leaderboard-body">
+                    Goalkeeper clean sheet records are not available yet.
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="content-section">
+
+        <div class="section-heading">
+            <h2>Disciplinary Records</h2>
+            <span>League discipline</span>
+        </div>
+
+        <div class="discipline-grid">
+
+            <div class="discipline-card">
+                <div class="card-symbol yellow-card"></div>
+                <div>
+                    <h3 id="yellowCards">0</h3>
+                    <p>Yellow Cards</p>
+                </div>
+            </div>
+
+            <div class="discipline-card">
+                <div class="card-symbol red-card"></div>
+                <div>
+                    <h3 id="redCards">0</h3>
+                    <p>Red Cards</p>
+                </div>
+            </div>
+
+            <div class="discipline-card">
+                <div class="card-symbol clean-symbol">✓</div>
+                <div>
+                    <h3 id="cleanSheets">0</h3>
+                    <p>Clean Sheets</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="notice">
+            Statistics are awaiting official match data. Team names and
+            registered player counts are loaded from Firebase. Match results,
+            goals, assists, appearances, clean sheets and disciplinary records
+            will be calculated from confirmed match reports.
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <h3>PHARMBALL</h3>
+    <p>United by Football. Driven by Passion.</p>
+    <small>© 2026 PHARMBALL Football League. All rights reserved.</small>
+</footer>
+
+<nav class="bottom-nav">
+    <a href="index.html"><span>⌂</span>Home</a>
+    <a href="matches.html"><span>▦</span>Matches</a>
+    <a href="standings.html"><span>🏆</span>Table</a>
+    <a href="teams.html"><span>♟</span>Teams</a>
+    <a href="login.html"><span>⚙</span>Admin</a>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCO_B5VI3r2hRZEK87BV20hsCHYL3nPVaE",
+        authDomain: "pharmball.firebaseapp.com",
+        projectId: "pharmball",
+        storageBucket: "pharmball.firebasestorage.app",
+        messagingSenderId: "569919975229",
+        appId: "1:569919975229:web:b6f453cbe6512ef9129f54",
+        measurementId: "G-Q68QTWSLSJ"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    const TEAM_IDS = ["team-a", "team-b", "team-c"];
+
+    let teams = TEAM_IDS.map(id => ({
+        id,
+        name: id.replace("-", " ").replace(/\b\w/g, c => c.toUpperCase()),
+        played: 0,
+        wins: 0,
+        draws: 0,
+        losses: 0,
+        goalsFor: 0,
+        goalsAgainst: 0,
+        points: 0,
+        players: 0
+    }));
+
+    const leagueStats = {
+        matchesPlayed: 0,
+        totalGoals: 0,
+        yellowCards: 0,
+        redCards: 0,
+        cleanSheets: 0
+    };
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    function goalDifference(team) {
+        return team.goalsFor - team.goalsAgainst;
+    }
+
+    function updateOverview(totalPlayers) {
+        document.getElementById("totalGoals").textContent =
+            leagueStats.totalGoals;
+
+        document.getElementById("matchesPlayed").textContent =
+            leagueStats.matchesPlayed;
+
+        document.getElementById("registeredPlayers").textContent =
+            totalPlayers;
+
+        document.getElementById("totalTeams").textContent =
+            teams.length;
+
+        document.getElementById("yellowCards").textContent =
+            leagueStats.yellowCards;
+
+        document.getElementById("redCards").textContent =
+            leagueStats.redCards;
+
+        document.getElementById("cleanSheets").textContent =
+            leagueStats.cleanSheets;
+    }
+
+    function renderTeamComparison() {
+        const container = document.getElementById("teamComparison");
+
+        container.innerHTML = teams.map(team => `
+            <div class="team-stat-card">
+                <h3>${escapeHTML(team.name)}</h3>
+
+                <div class="points">${team.points}</div>
+                <div class="points-label">League Points</div>
+
+                <div class="team-metrics">
+                    <div>
+                        <strong>${team.played}</strong>
+                        <span>Matches</span>
+                    </div>
+
+                    <div>
+                        <strong>${team.wins}</strong>
+                        <span>Wins</span>
+                    </div>
+
+                    <div>
+                        <strong>${team.goalsFor}</strong>
+                        <span>Goals For</span>
+                    </div>
+
+                    <div>
+                        <strong>${goalDifference(team)}</strong>
+                        <span>Goal Difference</span>
+                    </div>
+
+                    <div>
+                        <strong>${team.players}</strong>
+                        <span>Registered Players</span>
+                    </div>
+
+                    <div>
+                        <strong>${team.draws}</strong>
+                        <span>Draws</span>
+                    </div>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    function renderTeamTable() {
+        const tbody = document.getElementById("teamStatsTable");
+
+        tbody.innerHTML = teams.map(team => `
+            <tr>
+                <td class="team-name">${escapeHTML(team.name)}</td>
+                <td>${team.played}</td>
+                <td>${team.wins}</td>
+                <td>${team.draws}</td>
+                <td>${team.losses}</td>
+                <td>${team.goalsFor}</td>
+                <td>${team.goalsAgainst}</td>
+                <td>${goalDifference(team)}</td>
+                <td><strong>${team.points}</strong></td>
+            </tr>
+        `).join("");
+    }
+
+    function showError(message) {
+        const notice = document.querySelector(".notice");
+        notice.textContent = message;
+        notice.style.color = "#b42318";
+
+        document.getElementById("teamStatus").textContent =
+            "Unable to load live records";
+    }
+
+    async function loadStatistics() {
+        try {
+            const [teamSnapshot, playerSnapshot] = await Promise.all([
+                db.collection("teams").get(),
+                db.collection("players")
+                    .where("status", "==", "active")
+                    .get()
+            ]);
+
+            const teamDocuments = {};
+
+            teamSnapshot.forEach(doc => {
+                teamDocuments[doc.id] = doc.data();
+            });
+
+            teams.forEach(team => {
+                const data = teamDocuments[team.id];
+
+                if (data && data.name) {
+                    team.name = data.name;
+                }
+
+                team.players = 0;
+            });
+
+            let totalPlayers = 0;
+
+            playerSnapshot.forEach(doc => {
+                const player = doc.data();
+
+                if (!TEAM_IDS.includes(player.teamId)) {
+                    return;
+                }
+
+                totalPlayers++;
+
+                const team = teams.find(
+                    item => item.id === player.teamId
+                );
+
+                if (team) {
+                    team.players++;
+                }
+            });
+
+            updateOverview(totalPlayers);
+            renderTeamComparison();
+            renderTeamTable();
+
+            document.getElementById("teamStatus").textContent =
+                "Live team and player records";
+
+            document.querySelector(".notice").textContent =
+                "Team names and active player registrations are loaded from Firebase. Match results, goals, assists, appearances, clean sheets and disciplinary records will update when the official match reporting system is connected.";
+
+        } catch (error) {
+            console.error("Statistics loading error:", error);
+
+            showError(
+                "Unable to load live statistics. Check your internet connection and Firebase Firestore read permissions."
+            );
+        }
+    }
+
+    document.getElementById("menuButton").addEventListener("click", () => {
+        document.getElementById("mainNav").classList.toggle("show");
+    });
+
+    loadStatistics();
+</script>
+
+</body>
+</html>
+
